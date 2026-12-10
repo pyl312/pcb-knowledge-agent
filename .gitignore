@@ -1,0 +1,28 @@
+# 凭据与本地配置
+.env
+.env.*
+*.key
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# 工具与系统
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 运行日志与临时产物（案例中的 run-log.md 属于交付物，需正常提交）
+*.log
+tmp/
+outputs/
+
+# 嘉立创EDA 自动备份与临时文件
+*.bak
+*.autosave
