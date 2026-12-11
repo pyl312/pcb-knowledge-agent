@@ -99,6 +99,7 @@ def cmd_audit(args) -> int:
         b=b_results,
         b_rules=args.b_rules or [],
         out=Path(args.out) if args.out else None,
+        note=args.note,
     )
     a_stat, b_stat = audit.summarize(a_results), audit.summarize(b_results)
     ratio = audit.decline_ratio(a_results, b_results)
@@ -165,6 +166,7 @@ def build_parser() -> argparse.ArgumentParser:
     audit_cmd.add_argument("--a", required=True, help="A 组判定结果 JSON")
     audit_cmd.add_argument("--b", required=True, help="B 组判定结果 JSON")
     audit_cmd.add_argument("--b-rules", nargs="*", default=[], help="B 组注入的规则 id")
+    audit_cmd.add_argument("--note", help="评估范围说明（写入报告开头）")
     audit_cmd.add_argument("--out")
     audit_cmd.set_defaults(handler=cmd_audit)
 

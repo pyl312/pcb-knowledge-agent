@@ -62,6 +62,7 @@ def render_report(
     b: dict[str, str],
     b_rules: list[str] | None = None,
     out: Path | None = None,
+    note: str | None = None,
 ) -> Path:
     a_stat, b_stat = summarize(a), summarize(b)
     ratio = decline_ratio(a, b)
@@ -75,6 +76,12 @@ def render_report(
         f"- B 组：注入知识库 {len(b_rules or [])} 条" + (f"（{', '.join(b_rules)}）" if b_rules else ""),
         "- 判定口径：符合 / 不符合 / 不适用；违反项数 = 不符合数量",
         "",
+    ]
+
+    if note:
+        lines += [f"> 评估范围：{note}", ""]
+
+    lines += [
         "## 一、统计",
         "",
         "| 指标 | A 组（基线） | B 组（知识库） |",
