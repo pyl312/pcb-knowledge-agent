@@ -4,7 +4,7 @@
 > 赛道：AI Agent 赛道 / 独立 Agent
 > 统一话题：`#嘉立创EDA AI生态热身赛`
 
-> 当前状态：**立项与基建阶段（M1）**。仓库骨架已建立，知识库与测试结果尚未产出，README 中的验收数据将在对应里程碑完成后的实测中填写，不作预先宣称。
+> 当前状态：**M2 进行中**。知识库 v1、案例 1 A/B 对照、以及基于 `lceda-pro invoke` 的真实建板链路（建工程 → 放器件 → 连线 → 导入 PCB → DRC）已跑通并留有原始回包记录；Gerber/BOM 导出与 PCB 布线尚未完成，详见 [docs/limitations.md](docs/limitations.md)。
 
 ## 一、项目简介
 
@@ -36,12 +36,13 @@ pcb-knowledge-agent/
 ├── README.md
 ├── LICENSE
 ├── agent/                # Agent 主程序、提示词模板、CLI 封装
+│   └── recipes/          # invoke 建板脚本（JS，在编辑器命令空间执行）
 ├── knowledge/            # 知识库条目（Markdown + YAML 前置元数据）
 │   ├── _template.md      # 规范条目模板
 │   ├── power/
 │   ├── mcu/
 │   └── usb/
-├── cases/                # 3 个测试案例（输入、预期、对比报告、运行日志）
+├── cases/                # 3 个测试案例（输入、BOM、预期、对比报告、运行日志）
 │   ├── case1-ldo/
 │   ├── case2-mcu/
 │   └── case3-usb/
@@ -50,7 +51,7 @@ pcb-knowledge-agent/
 └── scripts/              # 一键运行脚本
 ```
 
-每个案例目录约定包含：`prompt.md`（输入提示词）、`expected.md`（预期结果与检查清单）、`ab-report.md`（A/B 对比）、`run-log.md`（运行命令与日志）。
+每个案例目录约定包含：`prompt.md`（输入提示词）、`expected.md`（预期结果与检查清单）、`bom.json`（invoke 建板的器件与网络）、`ab-report.md`（A/B 对比）、`runs/`（模型运行记录）、`invoke-runs/`（真实客户端建板记录）。
 
 ## 四、环境要求
 
@@ -70,13 +71,49 @@ $env:MINIMAX_API_KEY  = "<your-key>"
 
 ## 五、快速开始
 
-> Agent 主程序与一键脚本尚未实现（计划 M2 完成），以下为规划中的步骤，实现后本节将补全为可执行命令。
+> 依赖 Python 标准库，无需 `pip install`。`lceda-pro` 不在 PATH 时，用环境变量 `LCEDA_PRO_EXE` 指定路径。
 
-1. 安装并登录嘉立创EDA专业版，确认 `lceda-pro doctor` 端点连接正常；
-2. 克隆本仓库并安装 Python 依赖；
-3. 配置模型 API Key 环境变量；
-4. 进入 `cases/caseX-*`，按 `prompt.md` 运行 Agent，产物与日志写入案例目录；
-5. 对照 `expected.md` 的检查清单生成 `ab-report.md`。
+1. 启动并登录嘉立创EDA专业版，确认端点正常：
+
+```powershell
+python -m agent doctor
+```
+
+2. 校验知识库结构：
+
+```powershell
+python -m agent selfcheck
+```
+
+3. 检索某个案例要注入的规范，并生成设计提示词：
+
+```powershell
+python -m agent retrieve --case cases/case1-ldo
+python -m agent prompt --case cases/case1-ldo --out cases/case1-ldo/runs/prompt.md
+```
+
+4. 跑一次 A/B 对照（需要 `DEEPSEEK_API_KEY`）：
+
+```powershell
+python -m agent run --case cases/case1-ldo --knowledge off --model deepseek
+python -m agent run --case cases/case1-ldo --knowledge on  --model deepseek
+python -m agent audit --case cases/case1-ldo --model deepseek --a <A>.json --b <B>.json --b-rules <规则id...>
+```
+
+5. 让 Agent 在真实客户端里建板（需要客户端已登录）：
+
+```powershell
+python -m agent build --case cases/case1-ldo --dry-run   # 先看计划，不动客户端
+python -m agent build --case cases/case1-ldo             # 新开无头会话真实执行
+```
+
+`build` 依次执行 `ensure_project → ensure_schematic → place_parts → wire_nets → verify_netlist → sync_pcb → drc`，每一步都是 `agent/recipes/*.js` 在编辑器命令空间里的真实调用；结果写入 `cases/<案例>/invoke-runs/<时间>/`：
+
+- `plan.md`：步骤、器件清单、网络清单；
+- `results.json`：每步 invoke 原始回包；
+- `run-log.md`：事实核对与"未覆盖项"。
+
+输入由 `cases/<案例>/bom.json` 描述（位号、立创编号、坐标、网络与引脚）。当前实测结论：7 个器件放置成功、24 个引脚网络比对 0 不符、PCB 导入 7 个位号；DRC 因未布线返回 24 项 `Connection Error`，未通过项照实记录。
 
 ## 六、知识库格式
 

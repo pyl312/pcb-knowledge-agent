@@ -31,3 +31,16 @@
 5. **对照组可比性**：LLM 输出存在随机性，同一提示词多次结果不同，统计采用 3 次取中位，仍可能存在偏差；
 6. **模型会编造 CLI 子命令**：实测 DeepSeek 在未提供命令清单时，会输出 `lceda-pro project create`、`pcb route` 等不存在的子命令。真实 CLI 只提供 `open / session / invoke / doc / format validate / doctor` 等。缓解措施是在提示词中注入 `--help` 原文，并要求所有操作只通过 `invoke` 执行。**已实施（2026-12-11）**：命令快照见 `agent/cli_reference.md`，重跑后两组不再编造子命令；客户端升级后需重新采集该快照；
 7. **方案文本 ≠ 产物**：当前 A/B 对照先评估"设计方案是否覆盖规范"，不等同于 PCB 产物验收；G3 的最终数据必须在真实 `.eprj3` 工程上重新判定。
+
+## 四、invoke 建板链路（2026-12-11 实测）
+
+`python -m agent build --case cases/case1-ldo` 已在真实客户端跑通：建工程 → 建原理图 → 放置 7 个器件 → 24 个引脚引出短线 → 回读网表比对 → PCB 导入变更 → DRC。以下限制均来自实测回包，不得省略：
+
+1. **只能在线模式**：本机 `lceda-pro mode query` 返回 `ONLINE`，而在线模式不可切换；工程建在账号云端，不会生成本地 `.eprj3` 目录，因此仓库里只有 invoke 原始回包与 `invoke-runs/<时间>/` 记录，没有可直接打开的工程文件；
+2. **工程名必须唯一**：`dmt_Project.createProject` 遇到同名工程直接返回空 UUID（不报错），表现为"静默失败"。`build` 会在友好名后追加时间戳规避，但重复清理工程仍需手动处理；
+3. **新会话需预热**：`open` 返回后立即调用 `createProject` 会连续返回空 UUID，脚本里用 2 s 预热 + 最多 4 次重试解决；
+4. **连线只是网络名连通**：`sch_SourcePrimitiveWire.add` 只画了 40mil 引出短线，靠同名网络完成电气连通；未按信号流向布局，未做完整走线，网表比对只证明引脚归属于预期网络；
+5. **PCB 未布线**：`pcb_Document.importChanges` 只把器件与网络导入 PCB，未布线。实测 DRC `passed=false`，`Connection Error` 24 项，属预期缺口，日志按原样记录；
+6. **导出被对话框阻断**：`sys_FileSystem.saveFile` 会弹系统保存对话框，无头会话无法交互，因此 Gerber/BOM/坐标文件均未导出；`pcb_ManufactureData.getGerberFile` 可拿到文件对象，但落盘仍卡在同一步；
+7. **库存在性 ≠ 有货**：`lib_Device.getByLcscIds` 只能确认立创库里有该编号及封装，不返回库存与价格；"贴片库有货"必须在立创商城页面人工确认；
+8. **会话会堆积**：每次 `build` 默认新开无头会话（`origin=cli`），需要时用 `lceda-pro session close --session <id>` 清理，或复用 `--session`。
