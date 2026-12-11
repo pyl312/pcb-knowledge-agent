@@ -3,14 +3,14 @@
     "step": "ensure_project",
     "recipe": "ensure_project",
     "args": {
-      "friendlyName": "PCB-K 案例1 LDO 电源板 20261211-155718",
-      "projectName": "pcb-k-case1-ldo-20261211-155718"
+      "friendlyName": "PCB-K 案例1 LDO 电源板 20261211-165815",
+      "projectName": "pcb-k-case1-ldo-20261211-165815"
     },
     "ok": true,
     "value": {
       "ok": true,
-      "projectId": "5f155ad80cad4a6f8113685b59960d41",
-      "friendlyName": "PCB-K 案例1 LDO 电源板 20261211-155718",
+      "projectId": "cc820502e9b74fee82e1b39af059eae4",
+      "friendlyName": "PCB-K 案例1 LDO 电源板 20261211-165815",
       "created": true,
       "documents": []
     },
@@ -26,7 +26,7 @@
     "value": {
       "ok": true,
       "created": false,
-      "schematicUuid": "432914400d0b3424",
+      "schematicUuid": "2480e13c2a4191eb",
       "schematicName": "Schematic1",
       "pageName": "P1",
       "parentBoardName": "Board1",
@@ -96,7 +96,7 @@
     "ok": true,
     "value": {
       "ok": true,
-      "projectId": "5f155ad80cad4a6f8113685b59960d41",
+      "projectId": "cc820502e9b74fee82e1b39af059eae4",
       "schematicName": "Schematic1",
       "pageName": "P1",
       "placed": 7,
@@ -110,7 +110,7 @@
           "ok": true,
           "libraryName": "TYPE-C-31-M-12",
           "description": "连接器类型:Type-C;协议标准:-;公母:母;安装方式:卧贴;触点数量:16P;端口数量:1;额定电流 - 电源:5A;工作温度:-30℃~+80℃;",
-          "primitiveId": "084fc962f453eff1"
+          "primitiveId": "4ca8e3dc432f7a04"
         },
         {
           "designator": "C1",
@@ -120,7 +120,7 @@
           "ok": true,
           "libraryName": "CL21A106KAYNNNE_C15850",
           "description": "容值:10uF;精度:±10%;额定电压:25V;温度系数:X5R;",
-          "primitiveId": "99a563deae45f472"
+          "primitiveId": "93bf40fbd2f6af35"
         },
         {
           "designator": "C3",
@@ -130,7 +130,7 @@
           "ok": true,
           "libraryName": "CC0603KRX7R9BB104",
           "description": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;",
-          "primitiveId": "5e2a794509a16047"
+          "primitiveId": "4e6db598c59e763d"
         },
         {
           "designator": "U1",
@@ -140,7 +140,7 @@
           "ok": true,
           "libraryName": "AMS1117-3.3",
           "description": "输出极性:正极;工作电压:18V;输出电压:3.3V;输出电压:3.3V;输出电流:1A;电源纹波抑制比(PSRR):60dB@(120Hz);输出类型:固定;",
-          "primitiveId": "f842034d9c067550"
+          "primitiveId": "44d070eddbcc09d4"
         },
         {
           "designator": "C2",
@@ -150,7 +150,7 @@
           "ok": true,
           "libraryName": "CL21A226MAQNNNE",
           "description": "容值:22uF;精度:±20%;额定电压:25V;温度系数:X5R;",
-          "primitiveId": "aba047a336e70261"
+          "primitiveId": "0b64a8d7b95c0a38"
         },
         {
           "designator": "R1",
@@ -160,7 +160,7 @@
           "ok": true,
           "libraryName": "0603WAF5101T5E",
           "description": "电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
-          "primitiveId": "5dfae2e13a065f41"
+          "primitiveId": "6c4463ad08f3a0fc"
         },
         {
           "designator": "R2",
@@ -170,7 +170,7 @@
           "ok": true,
           "libraryName": "0603WAF5101T5E",
           "description": "电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
-          "primitiveId": "0e84fc4b70d4c326"
+          "primitiveId": "ce968f7faa795efd"
         }
       ]
     },
@@ -187,27 +187,27 @@
             {
               "designator": "J1",
               "pin": "A4B9",
-              "primitiveId": "084fc962f453eff1"
+              "primitiveId": "4ca8e3dc432f7a04"
             },
             {
               "designator": "J1",
               "pin": "B4A9",
-              "primitiveId": "084fc962f453eff1"
+              "primitiveId": "4ca8e3dc432f7a04"
             },
             {
               "designator": "C1",
               "pin": "2",
-              "primitiveId": "99a563deae45f472"
+              "primitiveId": "93bf40fbd2f6af35"
             },
             {
               "designator": "C3",
               "pin": "2",
-              "primitiveId": "5e2a794509a16047"
+              "primitiveId": "4e6db598c59e763d"
             },
             {
               "designator": "U1",
               "pin": "3",
-              "primitiveId": "f842034d9c067550"
+              "primitiveId": "44d070eddbcc09d4"
             }
           ]
         },
@@ -217,62 +217,62 @@
             {
               "designator": "J1",
               "pin": "A1B12",
-              "primitiveId": "084fc962f453eff1"
+              "primitiveId": "4ca8e3dc432f7a04"
             },
             {
               "designator": "J1",
               "pin": "B1A12",
-              "primitiveId": "084fc962f453eff1"
+              "primitiveId": "4ca8e3dc432f7a04"
             },
             {
               "designator": "J1",
               "pin": "1",
-              "primitiveId": "084fc962f453eff1"
+              "primitiveId": "4ca8e3dc432f7a04"
             },
             {
               "designator": "J1",
               "pin": "2",
-              "primitiveId": "084fc962f453eff1"
+              "primitiveId": "4ca8e3dc432f7a04"
             },
             {
               "designator": "J1",
               "pin": "3",
-              "primitiveId": "084fc962f453eff1"
+              "primitiveId": "4ca8e3dc432f7a04"
             },
             {
               "designator": "J1",
               "pin": "4",
-              "primitiveId": "084fc962f453eff1"
+              "primitiveId": "4ca8e3dc432f7a04"
             },
             {
               "designator": "C1",
               "pin": "1",
-              "primitiveId": "99a563deae45f472"
+              "primitiveId": "93bf40fbd2f6af35"
             },
             {
               "designator": "C3",
               "pin": "1",
-              "primitiveId": "5e2a794509a16047"
+              "primitiveId": "4e6db598c59e763d"
             },
             {
               "designator": "U1",
               "pin": "1",
-              "primitiveId": "f842034d9c067550"
+              "primitiveId": "44d070eddbcc09d4"
             },
             {
               "designator": "C2",
               "pin": "2",
-              "primitiveId": "aba047a336e70261"
+              "primitiveId": "0b64a8d7b95c0a38"
             },
             {
               "designator": "R1",
               "pin": "2",
-              "primitiveId": "5dfae2e13a065f41"
+              "primitiveId": "6c4463ad08f3a0fc"
             },
             {
               "designator": "R2",
               "pin": "2",
-              "primitiveId": "0e84fc4b70d4c326"
+              "primitiveId": "ce968f7faa795efd"
             }
           ]
         },
@@ -282,17 +282,17 @@
             {
               "designator": "U1",
               "pin": "2",
-              "primitiveId": "f842034d9c067550"
+              "primitiveId": "44d070eddbcc09d4"
             },
             {
               "designator": "U1",
               "pin": "4",
-              "primitiveId": "f842034d9c067550"
+              "primitiveId": "44d070eddbcc09d4"
             },
             {
               "designator": "C2",
               "pin": "1",
-              "primitiveId": "aba047a336e70261"
+              "primitiveId": "0b64a8d7b95c0a38"
             }
           ]
         },
@@ -302,12 +302,12 @@
             {
               "designator": "J1",
               "pin": "A5",
-              "primitiveId": "084fc962f453eff1"
+              "primitiveId": "4ca8e3dc432f7a04"
             },
             {
               "designator": "R1",
               "pin": "1",
-              "primitiveId": "5dfae2e13a065f41"
+              "primitiveId": "6c4463ad08f3a0fc"
             }
           ]
         },
@@ -317,12 +317,12 @@
             {
               "designator": "J1",
               "pin": "B5",
-              "primitiveId": "084fc962f453eff1"
+              "primitiveId": "4ca8e3dc432f7a04"
             },
             {
               "designator": "R2",
               "pin": "1",
-              "primitiveId": "0e84fc4b70d4c326"
+              "primitiveId": "ce968f7faa795efd"
             }
           ]
         }
@@ -341,7 +341,7 @@
           "designator": "J1",
           "pin": "A4B9",
           "ok": true,
-          "wireId": "91daf7aeb9bf686b",
+          "wireId": "407f8e10cb6173bf",
           "from": [
             765,
             1245
@@ -356,7 +356,7 @@
           "designator": "J1",
           "pin": "B4A9",
           "ok": true,
-          "wireId": "2e43f68654b21aab",
+          "wireId": "5b08755c03a625fc",
           "from": [
             765,
             1155
@@ -371,7 +371,7 @@
           "designator": "C1",
           "pin": "2",
           "ok": true,
-          "wireId": "f8fb3759f54763a7",
+          "wireId": "0dcfcccb3b1fa288",
           "from": [
             2420,
             1200
@@ -386,7 +386,7 @@
           "designator": "C3",
           "pin": "2",
           "ok": true,
-          "wireId": "6d91fb1767d354fe",
+          "wireId": "e5e4792069285030",
           "from": [
             3620,
             1200
@@ -401,7 +401,7 @@
           "designator": "U1",
           "pin": "3",
           "ok": true,
-          "wireId": "8f6f9dddd59d486f",
+          "wireId": "deaecedfd4589b90",
           "from": [
             4740,
             1190
@@ -416,7 +416,7 @@
           "designator": "J1",
           "pin": "A1B12",
           "ok": true,
-          "wireId": "61952a629d6358cc",
+          "wireId": "af8e14d716fbb6fa",
           "from": [
             765,
             1255
@@ -431,7 +431,7 @@
           "designator": "J1",
           "pin": "B1A12",
           "ok": true,
-          "wireId": "733c5d88f25eff4c",
+          "wireId": "159b045bf68824e2",
           "from": [
             765,
             1145
@@ -446,7 +446,7 @@
           "designator": "J1",
           "pin": "1",
           "ok": true,
-          "wireId": "7efd7ccf98ca1038",
+          "wireId": "6d86a51f78bebd49",
           "from": [
             835,
             1145
@@ -461,7 +461,7 @@
           "designator": "J1",
           "pin": "2",
           "ok": true,
-          "wireId": "0ff2693923b81d20",
+          "wireId": "1cb3e5c66c38fe44",
           "from": [
             835,
             1155
@@ -476,7 +476,7 @@
           "designator": "J1",
           "pin": "3",
           "ok": true,
-          "wireId": "af46ce9c22666539",
+          "wireId": "b45d3aed27e1ddb6",
           "from": [
             835,
             1165
@@ -491,7 +491,7 @@
           "designator": "J1",
           "pin": "4",
           "ok": true,
-          "wireId": "ff115e719b79b332",
+          "wireId": "63bce8fa89d4c794",
           "from": [
             835,
             1175
@@ -506,7 +506,7 @@
           "designator": "C1",
           "pin": "1",
           "ok": true,
-          "wireId": "b12aff5e35b4ab80",
+          "wireId": "18f3e1286a0752d2",
           "from": [
             2380,
             1200
@@ -521,7 +521,7 @@
           "designator": "C3",
           "pin": "1",
           "ok": true,
-          "wireId": "e179cc436cfd4074",
+          "wireId": "f0d35fe63f9b2b0a",
           "from": [
             3580,
             1200
@@ -536,7 +536,7 @@
           "designator": "U1",
           "pin": "1",
           "ok": true,
-          "wireId": "e433f0ae11ccf9db",
+          "wireId": "c82c083bf4d4d150",
           "from": [
             4740,
             1210
@@ -551,7 +551,7 @@
           "designator": "C2",
           "pin": "2",
           "ok": true,
-          "wireId": "2d61d2e809bcf195",
+          "wireId": "86e4f724afa3b64c",
           "from": [
             6220,
             1200
@@ -566,7 +566,7 @@
           "designator": "R1",
           "pin": "2",
           "ok": true,
-          "wireId": "1cb57b778510be1a",
+          "wireId": "c3603ff55862b11a",
           "from": [
             7420,
             1200
@@ -581,7 +581,7 @@
           "designator": "R2",
           "pin": "2",
           "ok": true,
-          "wireId": "3dfa784f036fac52",
+          "wireId": "219cad80aa337dfb",
           "from": [
             7420,
             1800
@@ -596,7 +596,7 @@
           "designator": "U1",
           "pin": "2",
           "ok": true,
-          "wireId": "71288e5406f68278",
+          "wireId": "fbf56bc04d383ecb",
           "from": [
             4740,
             1200
@@ -611,7 +611,7 @@
           "designator": "U1",
           "pin": "4",
           "ok": true,
-          "wireId": "f59a90100c4c995c",
+          "wireId": "8e34b51fcb9c180d",
           "from": [
             4850,
             1200
@@ -626,7 +626,7 @@
           "designator": "C2",
           "pin": "1",
           "ok": true,
-          "wireId": "afd89472d664b12a",
+          "wireId": "e8098ffdc8c93d62",
           "from": [
             6180,
             1200
@@ -641,7 +641,7 @@
           "designator": "J1",
           "pin": "A5",
           "ok": true,
-          "wireId": "56183f1e6257c366",
+          "wireId": "7f91a6aecd033121",
           "from": [
             765,
             1225
@@ -656,7 +656,7 @@
           "designator": "R1",
           "pin": "1",
           "ok": true,
-          "wireId": "ef237a48562699ad",
+          "wireId": "3916d09cddf96164",
           "from": [
             7380,
             1200
@@ -671,7 +671,7 @@
           "designator": "J1",
           "pin": "B5",
           "ok": true,
-          "wireId": "e35aa566a0df74d5",
+          "wireId": "a65d168f291aca38",
           "from": [
             765,
             1165
@@ -686,7 +686,7 @@
           "designator": "R2",
           "pin": "1",
           "ok": true,
-          "wireId": "04979fd32d8e8fa4",
+          "wireId": "4c9c3f164e652866",
           "from": [
             7380,
             1800
@@ -704,7 +704,7 @@
     "step": "verify_netlist",
     "recipe": "verify_netlist",
     "args": {
-      "schematicUuid": "432914400d0b3424"
+      "schematicUuid": "2480e13c2a4191eb"
     },
     "ok": true,
     "value": {
@@ -771,7 +771,7 @@
     "value": {
       "ok": true,
       "created": false,
-      "pcbUuid": "58d4e069ae3c2058",
+      "pcbUuid": "daf3d90f7ea4b88f",
       "pcbName": "PCB1",
       "boardName": "Board1",
       "imported": true,
@@ -792,7 +792,7 @@
     "step": "board_outline",
     "recipe": "board_outline",
     "args": {
-      "pcbUuid": "58d4e069ae3c2058",
+      "pcbUuid": "daf3d90f7ea4b88f",
       "x": 200,
       "y": 400,
       "width": 8600,
@@ -801,7 +801,7 @@
     "ok": true,
     "value": {
       "ok": true,
-      "primitiveId": "2a28cb0ebc8bfb8c",
+      "primitiveId": "a70644159189a562",
       "layer": 11,
       "rect": {
         "x": 200,
@@ -813,13 +813,58 @@
     "error": null
   },
   {
+    "step": "stackup",
+    "recipe": "stackup",
+    "args": {
+      "pcbUuid": "daf3d90f7ea4b88f",
+      "copperLayers": 4
+    },
+    "ok": true,
+    "value": {
+      "ok": true,
+      "copperLayers": 4,
+      "setResult": true,
+      "beforeCount": 2,
+      "afterCount": 4,
+      "enabledCopperLayers": [
+        {
+          "id": 1,
+          "name": "Top Layer"
+        },
+        {
+          "id": 2,
+          "name": "Bottom Layer"
+        },
+        {
+          "id": 15,
+          "name": "Inner1"
+        },
+        {
+          "id": 16,
+          "name": "Inner2"
+        }
+      ],
+      "physical": {
+        "totalThickness": 62.99311199999999,
+        "unit": "mil",
+        "copper": [
+          "Top Layer",
+          "Bottom Layer"
+        ]
+      }
+    },
+    "error": null
+  },
+  {
     "step": "layout_route",
     "recipe": "layout_route",
     "args": {
-      "pcbUuid": "58d4e069ae3c2058",
+      "pcbUuid": "daf3d90f7ea4b88f",
       "layers": [
         1,
-        2
+        2,
+        15,
+        16
       ]
     },
     "ok": true,
@@ -830,15 +875,17 @@
         "success": true,
         "placed": 7,
         "failed": [],
-        "durationMs": 2172
+        "durationMs": 2555
       },
       "routing": {
         "success": true,
         "routedNets": 5,
         "totalNets": 5,
         "failedNets": [],
-        "durationMs": 15899
+        "durationMs": 23653
       },
+      "connectionErrorsAfterFirstRoute": 0,
+      "retried": false,
       "saved": true
     },
     "error": null
@@ -847,7 +894,7 @@
     "step": "drc",
     "recipe": "drc",
     "args": {
-      "pcbUuid": "58d4e069ae3c2058"
+      "pcbUuid": "daf3d90f7ea4b88f"
     },
     "ok": true,
     "value": {

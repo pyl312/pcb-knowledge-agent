@@ -6,8 +6,9 @@
     "y": 400,
     "width": 8600,
     "height": 3000,
-    "layers": [1, 2],
-    "note": "矩形板框，单位 10mil；layers 1/2 为顶层与底层，四层叠层未配置"
+    "copperLayers": 4,
+    "layers": [1, 2, 15, 16],
+    "note": "矩形板框，单位 10mil；copperLayers=4 启用 Inner1(15)/Inner2(16)；layers 为自动布线使用的层，四层板须包含内层，否则 VIN 等焊盘可能布不通"
   },
   "project": {
     "friendlyName": "PCB-K 案例1 LDO 电源板"

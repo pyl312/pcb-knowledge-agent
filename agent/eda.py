@@ -188,6 +188,7 @@ def _render_log(
     netlist = by_name.get("verify_netlist")
     pcb = by_name.get("sync_pcb")
     outline = by_name.get("board_outline")
+    stackup = by_name.get("stackup")
     layout_route = by_name.get("layout_route")
     drc = by_name.get("drc")
 
@@ -243,13 +244,30 @@ def _render_log(
             f"- 板框：起点 ({rect.get('x')}, {rect.get('y')})，尺寸 {rect.get('width')}×{rect.get('height')}（10mil），"
             f"图元 {outline.value.get('primitiveId')}"
         )
+    if stackup and stackup.ok:
+        names = "、".join(layer.get("name") for layer in stackup.value.get("enabledCopperLayers", []))
+        lines.append(
+            f"- 铜箔层数：{stackup.value.get('beforeCount')} → {stackup.value.get('afterCount')}，"
+            f"启用层：{names}"
+        )
+        physical = stackup.value.get("physical")
+        if isinstance(physical, dict):
+            lines.append(
+                f"  - 物理叠层（getStackup）：{', '.join(physical.get('copper', []))}，"
+                f"板厚 {physical.get('totalThickness')} {physical.get('unit')}"
+            )
     if layout_route and layout_route.ok:
         layout = layout_route.value.get("layout") or {}
         routing = layout_route.value.get("routing") or {}
         lines.append(f"- 自动布局：成功 {layout.get('placed')} 个，失败 {len(layout.get('failed') or [])} 个")
+        retried = layout_route.value.get("retried")
+        first_errors = layout_route.value.get("connectionErrorsAfterFirstRoute")
+        retry_note = ""
+        if retried:
+            retry_note = f"（首布后 Connection Error {first_errors} 项，已清线重布）"
         lines.append(
             f"- 自动布线：布通 {routing.get('routedNets')}/{routing.get('totalNets')} 个网络，"
-            f"未布通 {', '.join(routing.get('failedNets') or []) or '无'}"
+            f"未布通 {', '.join(routing.get('failedNets') or []) or '无'}{retry_note}"
         )
     if drc and drc.ok:
         passed = bool(drc.value.get("passed"))
@@ -289,7 +307,7 @@ def _render_log(
         "## 未覆盖项（不得视为已完成）",
         "",
         "- 原理图只画了 40mil 引出短线并按网络名连通，未按信号流向布局，未做完整走线；",
-        "- PCB 只在顶层/底层两层布线，未配置四层叠层，案例要求的四层板未落实；",
+        "- 铜箔层数已设为 4（Top/Bottom/Inner1/Inner2 启用且可布线），自动布线使用 layers 1/2/15/16 含内层；但物理叠层参数（板厚/介质/阻抗）写入接口 savePhysicalStackingConfiguration 为 alpha 且返回 false，getStackup 仍显示 2 铜层，即叠层的物理参数未落实；",
         "- 自动布局与自动布线结果未经人工评审，线宽/间距只达到 DRC 默认规则；",
         "- 未导出 Gerber/BOM/坐标文件：`sys_FileSystem.saveFile` 会弹保存对话框，无头会话无法交互；",
         "- DRC 结果按客户端回包原样记录，未通过项就是未通过，不得改写成通过。",
@@ -333,6 +351,7 @@ def build(
             Step("verify_netlist", "verify_netlist", {"schematicUuid": "（来自 ensure_schematic）"}),
             Step("sync_pcb", "sync_pcb", {"boardName": board_name}),
             Step("board_outline", "board_outline", {"rect": bom.get("board") or "（BOM 未定义 board）"}),
+            Step("stackup", "stackup", {"copperLayers": (bom.get("board") or {}).get("copperLayers")}),
             Step("layout_route", "layout_route", {"layers": (bom.get("board") or {}).get("layers", [1, 2])}),
             Step("drc", "drc", {"pcbUuid": "（来自 sync_pcb）"}),
         ]
@@ -382,6 +401,15 @@ def build(
             },
             timeout=180,
         )
+        if board.get("copperLayers"):
+            run(
+                "stackup",
+                {
+                    "pcbUuid": pcb_step.value.get("pcbUuid"),
+                    "copperLayers": board["copperLayers"],
+                },
+                timeout=120,
+            )
         run(
             "layout_route",
             {

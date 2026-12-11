@@ -31,11 +31,37 @@ if (outlineCount === 0) {
 }
 
 const layout = await eda.pcb_Document.autoLayout();
-const routing = await eda.pcb_Document.autoRouting({
+
+const routeOnce = () => eda.pcb_Document.autoRouting({
   layers: layers || [1, 2],
   cornerStyle: 0,
   optimization: 1,
 });
+
+// 统计 DRC 分组里的违规数（顶层是类别，违规项在 list 里）。
+const countNode = (node) => {
+  const list = node && Array.isArray(node.list) ? node.list : [];
+  return list.reduce((sum, child) => sum + (child && Array.isArray(child.list) ? countNode(child) : 1), 0);
+};
+const connectionErrors = async () => {
+  const groups = await eda.pcb_Drc.check(true, false, true);
+  if (!Array.isArray(groups)) return 0;
+  return groups
+    .filter((g) => g && g.name === 'Connection Error')
+    .reduce((sum, g) => sum + countNode(g), 0);
+};
+
+let routing = await routeOnce();
+let errorsAfterFirst = await connectionErrors();
+let retried = false;
+
+// 首次布线常留下个别焊盘断连（autoRouting 自报成功但 DRC 判 Connection Error），
+// 清线后重布一次可消除；不清线直接重布无效（布线器认为已布通）。
+if (errorsAfterFirst > 0) {
+  await eda.pcb_Document.clearRouting();
+  routing = await routeOnce();
+  retried = true;
+}
 
 let saved = null;
 try {
@@ -60,5 +86,7 @@ return {
     failedNets: (routing && routing.failedNets) || [],
     durationMs: routing && routing.duration,
   },
+  connectionErrorsAfterFirstRoute: errorsAfterFirst,
+  retried,
   saved,
 };
