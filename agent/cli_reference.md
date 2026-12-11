@@ -1,0 +1,82 @@
+# lceda-pro CLI 帮助快照
+
+> 采集时间：2026-12-11 15:00；版本：4.1.128.eafc08c8
+> 用途：供 Agent 提示词引用，防止模型编造子命令。升级客户端后需重新采集。
+
+## lceda-pro --help
+
+JLCEDA Pro 4.1.128.eafc08c8
+
+Usage:
+  lceda-pro <command> [options]
+  lceda-pro [global flags]
+
+Commands:
+  activate          Bring the server window up and focus it
+  open              Open a project and return its session id; .eprj3 folder projects stay in two-way sync with the editor (disk edits reload automatically, editor saves land on disk automatically); without --path open a bare editor (visible window; --headless for a hidden render)
+  stop              Gracefully stop the server
+  doctor            Probe the endpoint and report its identity
+  session/          Manage sessions (every editor window has one: opened by this CLI, or opened by the user in the GUI)
+    list            List sessions (each with origin cli/user, the project path and the window title)
+    close           Close any session. For CLI-opened visible windows it ends the session but leaves the window open and usable (pass --destroy to close the window too); windows the user opened are destroyed (the session ends; use `session abort` to also drop it from the list)
+    abort           Force-kill a session (last resort; unsaved edits in its window are lost): closes the window even when visible and removes the session from the list; works on windows the user opened too (the only way to drop a stuck one); prefer `session close`
+  mode/             Manage the run mode (query the current one; switch between offline and half-offline; online is fixed and cannot be switched)
+    switch          Switch the run mode between offline and half-offline (takes effect immediately: no restart, no window reload, and in-flight invocations keep running; the new mode is persisted to config.json and kept after restart). The switch is global: every open window changes at once (per-window switching is not supported). Online mode cannot be switched (neither as target nor while it is the current mode)
+    query           Report the current run mode (offline / half_offline / online)
+  invoke            Invoke a registered function by extension id + name (source runs on the editor command space; extUuid defaults to eda). ok:true means the code ran, not that the operation succeeded
+  functions         List extensions known to the session (editor command space extension index)
+  doc/              Query the editor API reference (eda / external / format)
+    api             Query the eda namespace (static editor API) progressively (surface / class / method), or find them by keyword with --search
+    external        Query the external namespace (extension-injected API; requires a session) progressively (group / interface)
+    format          Query the format namespace (design format reference) progressively (surface / type), or find types by keyword with --search
+  format/           Format-data utilities (validate eprj3 source you are writing)
+    validate        Validate a complete eprj3 source text file (any extension, e.g. .esch2/.epcb2/.epan2) after generating or editing it: structure, JSON, document headers, required fields, cross-atom references and grouping; run this before opening/saving so write-time defects surface with line/field/hint
+
+Global flags:
+  --help              Show help for any command:
+    lceda-pro <command> --help
+  --search <query>    Fuzzy-search commands when unsure of the name:
+    lceda-pro --search <query>
+  --mcp stdio|http    Start MCP server (details: lceda-pro --mcp --help):
+    lceda-pro --mcp http --port 3030
+
+Invocation notes:
+  PowerShell does not capture the stdout of this program. Do not use:
+    $x = & lceda-pro --help      -> empty
+    & lceda-pro --help > out.txt -> empty file
+  Use a pipe (`| Out-String`) or Start-Process -Wait -RedirectStandardOutput instead.
+
+## lceda-pro open --help
+
+open
+
+Open a project and return its session id; .eprj3 folder projects stay in two-way sync with the editor (disk edits reload automatically, editor saves land on disk automatically); without --path open a bare editor (visible window; --headless for a hidden render)
+
+Usage:
+  lceda-pro open [--path <value>] [--headless <boolean>]
+
+Options:
+  --path  Project file path (.eprj/.eprj2/.eprj3/.elib); omit to open a bare editor with no project
+  --headless  Open without a visible window (hidden render); default opens a GUI window (default: false)
+
+Global flags: see "lceda-pro --help"
+
+## lceda-pro invoke --help
+
+invoke
+
+Invoke a registered function by extension id + name (source runs on the editor command space; extUuid defaults to eda). ok:true means the code ran, not that the operation succeeded
+
+Usage:
+  lceda-pro invoke --session <value> [--code <value>] [--fn <value>] [--args <value>] [--ext-uuid <value>] [--timeout <value>] [--code-file <value>]
+
+Options:
+  --session  Session id (string, or positive integer)
+  --code  Source snippet (string; async function body), reads args via __CLI__.args. Its return value is reported as-is, so a top-level ok:true (and exit code 0) only means the code ran, not that the operation succeeded: validate the business result in the source itself and throw when it does not hold. Keep it small: the OS command-line length limit (~32 KB on Windows) is enforced before this CLI starts, so an oversized --code fails at spawn with ENAMETOOLONG and no JSON envelope; pass large or generated sources through --code-file instead.
+  --fn  Function name (default: run)
+  --args  Call arguments as a JSON object (e.g. '{"a":1}'), exposed to the source as __CLI__.args. Non-object values are rejected on the CLI (INVALID_ARGS); arrays are rejected over MCP (VALIDATION_ERROR). Omit --args to leave __CLI__.args undefined (not {})
+  --ext-uuid  Extension id (default: eda)
+  --timeout  Invocation budget in ms (integer, 1-86400000; default 60000). On expiry the CLI gives up waiting and returns REQUEST_TIMEOUT; the code is NOT interrupted and may keep running, its late result is discarded (see error.cause.executionState)
+  --code-file  Read source from a file instead of --code (use `-` for stdin); the right choice for large or generated sources, which the OS command-line length limit rejects at spawn
+
+Global flags: see "lceda-pro --help"
