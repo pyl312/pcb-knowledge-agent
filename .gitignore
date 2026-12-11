@@ -23,6 +23,10 @@ Thumbs.db
 tmp/
 outputs/
 
+# Agent 生成的提示词中间产物（可随时重新生成）
+cases/*/prompt.design.md
+cases/*/prompt.review.md
+
 # 嘉立创EDA 自动备份与临时文件
 *.bak
 *.autosave
