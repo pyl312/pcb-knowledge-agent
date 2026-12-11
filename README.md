@@ -1,8 +1,10 @@
 # PCB-K Agent — 知识库增强的 PCB 设计 Agent
 
+参赛话题：#嘉立创EDA AI生态热身赛
+
 > 赛事：「AI 驱动硬件开发 — 工具生态热身赛」
 > 赛道：AI Agent 赛道 / 独立 Agent
-> 统一话题：`#嘉立创EDA AI生态热身赛`
+> 上方话题为赛事统一参赛话题，按提交要求完整保留，请勿删改。
 
 > 当前状态：**M2 进行中**。知识库 v1、案例 1 A/B 对照、以及基于 `lceda-pro invoke` 的真实建板链路（建工程 → 放器件 → 连线 → 导入 PCB → 板框 → 四层铜箔 → 自动布局布线 → DRC 0 违规）已跑通并留有原始回包记录；物理叠层参数（板厚/介质/阻抗）、Gerber/BOM 导出与人工复核尚未完成，详见 [docs/limitations.md](docs/limitations.md)。
 
