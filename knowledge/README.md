@@ -50,7 +50,7 @@ source: 通用硬件设计规范（整理）
 
 ## 三、条目索引
 
-### 电源场景（10 条）
+### 电源场景（14 条）
 
 | id | 主题 | 优先级 |
 |---|---|---|
@@ -64,14 +64,38 @@ source: 通用硬件设计规范（整理）
 | power-input-protection-001 | 输入保护（保险丝/TVS/防反接） | high |
 | power-output-cap-esr-001 | 输出电容选型与降额 | medium |
 | power-enable-pin-001 | EN 使能脚处理 | medium |
+| power-dcdc-loop-001 | DC-DC 开关回路最小化 | high |
+| power-reverse-polarity-001 | 输入防反接 | high |
+| power-inductor-rating-001 | 电感额定电流与饱和 | high |
+| power-creepage-001 | 爬电距离与电气间隙 | high |
 
-### MCU 场景
+### MCU 场景（8 条）
 
-待 M3 补齐。
+| id | 主题 | 优先级 |
+|---|---|---|
+| mcu-crystal-001 | 晶振布局与走线 | high |
+| mcu-crystal-load-001 | 晶振负载电容计算 | medium |
+| mcu-reset-001 | 复位电路上拉与按键 | high |
+| mcu-swd-001 | SWD 调试接口引出 | high |
+| mcu-decoupling-001 | VDD 去耦电容配置 | high |
+| mcu-boot-001 | BOOT 启动电平配置 | high |
+| mcu-analog-power-001 | VDDA 模拟电源滤波 | medium |
+| mcu-unused-pin-001 | 未用引脚处理 | low |
 
-### USB 场景
+### USB 场景（8 条）
 
-待 M4 补齐。
+| id | 主题 | 优先级 |
+|---|---|---|
+| usb-diff-impedance-001 | 差分 90Ω 阻抗 | high |
+| usb-diff-length-001 | 差分对内等长 | high |
+| usb-esd-001 | ESD 防护器件 | high |
+| usb-cc-resistor-001 | Type-C CC 下拉电阻 | high |
+| usb-vbus-cap-001 | VBUS 输入电容 | high |
+| usb-shield-ground-001 | 屏蔽壳接地 | medium |
+| usb-diff-routing-001 | 差分对换层与拐弯 | medium |
+| usb-common-mode-001 | 共模电感使用 | low |
+
+合计 30 条（power 14 / mcu 8 / usb 8）。
 
 ## 四、检索与注入约定（MVP）
 

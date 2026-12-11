@@ -6,7 +6,7 @@
 
 | 编号 | 验收目标 | 验收方式 | 证据位置 | 当前状态 |
 |---|---|---|---|---|
-| G1 | 结构化 PCB 设计知识库 v1，覆盖电源 / MCU 最小系统 / USB 接口防护 | 条目数 ≥30，每条含规则、正例、反例、检查方法、注入片段 | `knowledge/power`、`knowledge/mcu`、`knowledge/usb` | 进行中（10/30，电源场景已完成） |
+| G1 | 结构化 PCB 设计知识库 v1，覆盖电源 / MCU 最小系统 / USB 接口防护 | 条目数 ≥30，每条含规则、正例、反例、检查方法、注入片段 | `knowledge/power`、`knowledge/mcu`、`knowledge/usb` | 已达标（30/30：power 14 / mcu 8 / usb 8） |
 | G2 | 3 个可运行测试案例 | 一句需求出发生成原理图与 PCB；DRC = 0；BOM 每颗料含立创编号 | `cases/case1-ldo`、`cases/case2-mcu`、`cases/case3-usb` | 未开始 |
 | G3 | 每案例设置同模型、同需求、不启用知识库的对照组 | 知识库组规范违反项较对照组下降 ≥50%，检查项与结果可复核 | `reports/caseX-ab.md` | 未开始 |
 | G4 | 至少 2 家模型厂商实测通过 | 同一作品版本 + 同一组样例；记录模型名称/版本、接入方式、运行命令、预期与实际结果 | `docs/model-validation.md` | 未开始 |
