@@ -41,7 +41,8 @@
 3. **新会话需预热**：`open` 返回后立即调用 `createProject` 会连续返回空 UUID，脚本里用 2 s 预热 + 最多 4 次重试解决；
 4. **连线只是网络名连通**：`sch_SourcePrimitiveWire.add` 只画了 40mil 引出短线，靠同名网络完成电气连通；未按信号流向布局，未做完整走线，网表比对只证明引脚归属于预期网络；
 5. **没有板框时布局/布线会挂起**：实测未建板框直接调 `pcb_Document.autoLayout()` / `autoRouting()`，120–600 s 均不返回；先在板框层（11）用 `pcb_PrimitivePolyline.create` 画闭合矩形后，布局 2.5 s、布线 17 s 完成（7 个器件、5/5 网络）。这是本次最关键的踩坑，`layout_route` 脚本会先检查板框再执行；
-6. **只布两层**：`autoRouting` 传入 `layers: [1, 2]`（顶层/底层），四层叠层未配置，案例要求的四层板未落实；
-7. **导出被对话框阻断**：`sys_FileSystem.saveFile` 会弹系统保存对话框，无头会话无法交互，因此 Gerber/BOM/坐标文件均未导出；`pcb_ManufactureData.getGerberFile` 可拿到文件对象，但落盘仍卡在同一步；
-8. **库存在性 ≠ 有货**：`lib_Device.getByLcscIds` 只能确认立创库里有该编号及封装，不返回库存与价格；"贴片库有货"必须在立创商城页面人工确认；
-9. **会话会堆积**：每次 `build` 默认新开无头会话（`origin=cli`），需要时用 `lceda-pro session close --session <id>` 清理，或复用 `--session`；被布线任务卡住的会话必须丢弃，不能继续复用。
+6. **四层只落实了图层，物理叠层参数写不进**：`pcb_Layer.setTheNumberOfCopperLayers(4)` 后 Top/Bottom/Inner1(15)/Inner2(16) 启用且内层可创建走线，自动布线用 `layers:[1,2,15,16]`；但物理叠层（板厚/介质/阻抗）写入接口 `savePhysicalStackingConfiguration` 是 @alpha、调用返回 false，`getStackup()` 始终只显示 2 铜层，板厚/介质/阻抗未能通过 API 配置。注意图层列表始终返回全部 32 层，须按 `layerStatus===1` 过滤才是真正的启用铜层；
+7. **首次布线常留断连，须清线重布**：`autoRouting` 首次返回 success 但 DRC 仍报 Connection Error（实测 2 个 VIN 焊盘断连）；**不 clear 直接重布无效**（返回 `successNetsCount=0`，布线器认为已布通），必须 `pcb_Document.clearRouting()` 后重布才能消除。`layout_route` 已内置"布→DRC 复查→清线重布"闭环。另外四层板时 `layers` 必须包含内层，只用 `[1,2]` 容易布不通；
+8. **导出被对话框阻断**：`sys_FileSystem.saveFile` 会弹系统保存对话框，无头会话无法交互，因此 Gerber/BOM/坐标文件均未导出；`pcb_ManufactureData.getGerberFile` 可拿到文件对象，但落盘仍卡在同一步；
+9. **库存在性 ≠ 有货**：`lib_Device.getByLcscIds` 只能确认立创库里有该编号及封装，不返回库存与价格；"贴片库有货"必须在立创商城页面人工确认；
+10. **会话会堆积**：每次 `build` 默认新开无头会话（`origin=cli`），需要时用 `lceda-pro session close --session <id>` 清理，或复用 `--session`；被布线任务卡住的会话必须丢弃，不能继续复用。
