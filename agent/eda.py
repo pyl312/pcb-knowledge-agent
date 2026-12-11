@@ -187,6 +187,8 @@ def _render_log(
     wiring = by_name.get("wire_nets")
     netlist = by_name.get("verify_netlist")
     pcb = by_name.get("sync_pcb")
+    outline = by_name.get("board_outline")
+    layout_route = by_name.get("layout_route")
     drc = by_name.get("drc")
 
     lines = [
@@ -235,6 +237,20 @@ def _render_log(
             f"- PCB：{pcb.value.get('pcbName')}（{pcb.value.get('pcbUuid')}），"
             f"导入变更 {pcb.value.get('imported')}，板内位号 {', '.join(pcb.value.get('designators') or []) or '无'}"
         )
+    if outline and outline.ok:
+        rect = outline.value.get("rect") or {}
+        lines.append(
+            f"- 板框：起点 ({rect.get('x')}, {rect.get('y')})，尺寸 {rect.get('width')}×{rect.get('height')}（10mil），"
+            f"图元 {outline.value.get('primitiveId')}"
+        )
+    if layout_route and layout_route.ok:
+        layout = layout_route.value.get("layout") or {}
+        routing = layout_route.value.get("routing") or {}
+        lines.append(f"- 自动布局：成功 {layout.get('placed')} 个，失败 {len(layout.get('failed') or [])} 个")
+        lines.append(
+            f"- 自动布线：布通 {routing.get('routedNets')}/{routing.get('totalNets')} 个网络，"
+            f"未布通 {', '.join(routing.get('failedNets') or []) or '无'}"
+        )
     if drc and drc.ok:
         passed = bool(drc.value.get("passed"))
         lines.append(
@@ -273,7 +289,8 @@ def _render_log(
         "## 未覆盖项（不得视为已完成）",
         "",
         "- 原理图只画了 40mil 引出短线并按网络名连通，未按信号流向布局，未做完整走线；",
-        "- PCB 只完成器件导入与摆放，未布线、未设板框与叠层，四层板要求未落实；",
+        "- PCB 只在顶层/底层两层布线，未配置四层叠层，案例要求的四层板未落实；",
+        "- 自动布局与自动布线结果未经人工评审，线宽/间距只达到 DRC 默认规则；",
         "- 未导出 Gerber/BOM/坐标文件：`sys_FileSystem.saveFile` 会弹保存对话框，无头会话无法交互；",
         "- DRC 结果按客户端回包原样记录，未通过项就是未通过，不得改写成通过。",
         "",
@@ -315,6 +332,8 @@ def build(
             Step("wire_nets", "wire_nets", {"nets": "（按放置结果映射图元 ID）"}),
             Step("verify_netlist", "verify_netlist", {"schematicUuid": "（来自 ensure_schematic）"}),
             Step("sync_pcb", "sync_pcb", {"boardName": board_name}),
+            Step("board_outline", "board_outline", {"rect": bom.get("board") or "（BOM 未定义 board）"}),
+            Step("layout_route", "layout_route", {"layers": (bom.get("board") or {}).get("layers", [1, 2])}),
             Step("drc", "drc", {"pcbUuid": "（来自 sync_pcb）"}),
         ]
         (out_dir / "plan.md").write_text(_render_plan(bom, planned, session) + "\n", encoding="utf-8")
@@ -349,6 +368,28 @@ def build(
             )
 
     pcb_step = run("sync_pcb", {"boardName": board_name}, timeout=600) if placement_step else None
+
+    if pcb_step and pcb_step.ok and bom.get("board"):
+        board = bom["board"]
+        run(
+            "board_outline",
+            {
+                "pcbUuid": pcb_step.value.get("pcbUuid"),
+                "x": board["x"],
+                "y": board["y"],
+                "width": board["width"],
+                "height": board["height"],
+            },
+            timeout=180,
+        )
+        run(
+            "layout_route",
+            {
+                "pcbUuid": pcb_step.value.get("pcbUuid"),
+                "layers": board.get("layers", [1, 2]),
+            },
+            timeout=600,
+        )
 
     if pcb_step and pcb_step.ok:
         run("drc", {"pcbUuid": pcb_step.value.get("pcbUuid")}, timeout=900)

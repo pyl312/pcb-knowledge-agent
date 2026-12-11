@@ -1,8 +1,8 @@
 # invoke 建板计划
 
-- 工程友好名：PCB-K 案例1 LDO 电源板 20261211-151952
-- 工程名：pcb-k-case1-ldo-20261211-151952
-- 会话：64b31dcb-842b-4d78-af93-5a994d564379
+- 工程友好名：PCB-K 案例1 LDO 电源板 20261211-155718
+- 工程名：pcb-k-case1-ldo-20261211-155718
+- 会话：dd3fb54d-9777-4d13-b3c1-77bc5752b048
 - 器件数：7
 
 | 步骤 | 脚本 | 结果 |
@@ -13,6 +13,8 @@
 | wire_nets | wire_nets.js | 通过 |
 | verify_netlist | verify_netlist.js | 通过 |
 | sync_pcb | sync_pcb.js | 通过 |
+| board_outline | board_outline.js | 通过 |
+| layout_route | layout_route.js | 通过 |
 | drc | drc.js | 通过 |
 
 ## 器件清单

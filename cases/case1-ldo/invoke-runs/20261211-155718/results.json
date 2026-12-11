@@ -1,0 +1,863 @@
+[
+  {
+    "step": "ensure_project",
+    "recipe": "ensure_project",
+    "args": {
+      "friendlyName": "PCB-K 案例1 LDO 电源板 20261211-155718",
+      "projectName": "pcb-k-case1-ldo-20261211-155718"
+    },
+    "ok": true,
+    "value": {
+      "ok": true,
+      "projectId": "5f155ad80cad4a6f8113685b59960d41",
+      "friendlyName": "PCB-K 案例1 LDO 电源板 20261211-155718",
+      "created": true,
+      "documents": []
+    },
+    "error": null
+  },
+  {
+    "step": "ensure_schematic",
+    "recipe": "ensure_schematic",
+    "args": {
+      "boardName": "Board1"
+    },
+    "ok": true,
+    "value": {
+      "ok": true,
+      "created": false,
+      "schematicUuid": "432914400d0b3424",
+      "schematicName": "Schematic1",
+      "pageName": "P1",
+      "parentBoardName": "Board1",
+      "allSchematics": [
+        "Schematic1"
+      ]
+    },
+    "error": null
+  },
+  {
+    "step": "place_parts",
+    "recipe": "place_parts",
+    "args": {
+      "boardName": "Board1",
+      "parts": [
+        {
+          "designator": "J1",
+          "lcsc": "C165948",
+          "note": "USB Type-C 16P 母座，5V 输入",
+          "x": 800,
+          "y": 1200
+        },
+        {
+          "designator": "C1",
+          "lcsc": "C15850",
+          "note": "10uF/25V X5R 0805，输入电容",
+          "x": 2400,
+          "y": 1200
+        },
+        {
+          "designator": "C3",
+          "lcsc": "C14663",
+          "note": "100nF/50V X7R 0603，高频去耦",
+          "x": 3600,
+          "y": 1200
+        },
+        {
+          "designator": "U1",
+          "lcsc": "C2891839",
+          "note": "AMS1117-3.3，3.3V/1A LDO",
+          "x": 4800,
+          "y": 1200
+        },
+        {
+          "designator": "C2",
+          "lcsc": "C45783",
+          "note": "22uF/25V X5R 0805，输出电容",
+          "x": 6200,
+          "y": 1200
+        },
+        {
+          "designator": "R1",
+          "lcsc": "C23186",
+          "note": "5.1k 0603，USB-C CC1 下拉",
+          "x": 7400,
+          "y": 1200
+        },
+        {
+          "designator": "R2",
+          "lcsc": "C23186",
+          "note": "5.1k 0603，USB-C CC2 下拉",
+          "x": 7400,
+          "y": 1800
+        }
+      ]
+    },
+    "ok": true,
+    "value": {
+      "ok": true,
+      "projectId": "5f155ad80cad4a6f8113685b59960d41",
+      "schematicName": "Schematic1",
+      "pageName": "P1",
+      "placed": 7,
+      "total": 7,
+      "results": [
+        {
+          "designator": "J1",
+          "lcsc": "C165948",
+          "x": 800,
+          "y": 1200,
+          "ok": true,
+          "libraryName": "TYPE-C-31-M-12",
+          "description": "连接器类型:Type-C;协议标准:-;公母:母;安装方式:卧贴;触点数量:16P;端口数量:1;额定电流 - 电源:5A;工作温度:-30℃~+80℃;",
+          "primitiveId": "084fc962f453eff1"
+        },
+        {
+          "designator": "C1",
+          "lcsc": "C15850",
+          "x": 2400,
+          "y": 1200,
+          "ok": true,
+          "libraryName": "CL21A106KAYNNNE_C15850",
+          "description": "容值:10uF;精度:±10%;额定电压:25V;温度系数:X5R;",
+          "primitiveId": "99a563deae45f472"
+        },
+        {
+          "designator": "C3",
+          "lcsc": "C14663",
+          "x": 3600,
+          "y": 1200,
+          "ok": true,
+          "libraryName": "CC0603KRX7R9BB104",
+          "description": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+          "primitiveId": "5e2a794509a16047"
+        },
+        {
+          "designator": "U1",
+          "lcsc": "C2891839",
+          "x": 4800,
+          "y": 1200,
+          "ok": true,
+          "libraryName": "AMS1117-3.3",
+          "description": "输出极性:正极;工作电压:18V;输出电压:3.3V;输出电压:3.3V;输出电流:1A;电源纹波抑制比(PSRR):60dB@(120Hz);输出类型:固定;",
+          "primitiveId": "f842034d9c067550"
+        },
+        {
+          "designator": "C2",
+          "lcsc": "C45783",
+          "x": 6200,
+          "y": 1200,
+          "ok": true,
+          "libraryName": "CL21A226MAQNNNE",
+          "description": "容值:22uF;精度:±20%;额定电压:25V;温度系数:X5R;",
+          "primitiveId": "aba047a336e70261"
+        },
+        {
+          "designator": "R1",
+          "lcsc": "C23186",
+          "x": 7400,
+          "y": 1200,
+          "ok": true,
+          "libraryName": "0603WAF5101T5E",
+          "description": "电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+          "primitiveId": "5dfae2e13a065f41"
+        },
+        {
+          "designator": "R2",
+          "lcsc": "C23186",
+          "x": 7400,
+          "y": 1800,
+          "ok": true,
+          "libraryName": "0603WAF5101T5E",
+          "description": "电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+          "primitiveId": "0e84fc4b70d4c326"
+        }
+      ]
+    },
+    "error": null
+  },
+  {
+    "step": "wire_nets",
+    "recipe": "wire_nets",
+    "args": {
+      "nets": [
+        {
+          "net": "VIN",
+          "pins": [
+            {
+              "designator": "J1",
+              "pin": "A4B9",
+              "primitiveId": "084fc962f453eff1"
+            },
+            {
+              "designator": "J1",
+              "pin": "B4A9",
+              "primitiveId": "084fc962f453eff1"
+            },
+            {
+              "designator": "C1",
+              "pin": "2",
+              "primitiveId": "99a563deae45f472"
+            },
+            {
+              "designator": "C3",
+              "pin": "2",
+              "primitiveId": "5e2a794509a16047"
+            },
+            {
+              "designator": "U1",
+              "pin": "3",
+              "primitiveId": "f842034d9c067550"
+            }
+          ]
+        },
+        {
+          "net": "GND",
+          "pins": [
+            {
+              "designator": "J1",
+              "pin": "A1B12",
+              "primitiveId": "084fc962f453eff1"
+            },
+            {
+              "designator": "J1",
+              "pin": "B1A12",
+              "primitiveId": "084fc962f453eff1"
+            },
+            {
+              "designator": "J1",
+              "pin": "1",
+              "primitiveId": "084fc962f453eff1"
+            },
+            {
+              "designator": "J1",
+              "pin": "2",
+              "primitiveId": "084fc962f453eff1"
+            },
+            {
+              "designator": "J1",
+              "pin": "3",
+              "primitiveId": "084fc962f453eff1"
+            },
+            {
+              "designator": "J1",
+              "pin": "4",
+              "primitiveId": "084fc962f453eff1"
+            },
+            {
+              "designator": "C1",
+              "pin": "1",
+              "primitiveId": "99a563deae45f472"
+            },
+            {
+              "designator": "C3",
+              "pin": "1",
+              "primitiveId": "5e2a794509a16047"
+            },
+            {
+              "designator": "U1",
+              "pin": "1",
+              "primitiveId": "f842034d9c067550"
+            },
+            {
+              "designator": "C2",
+              "pin": "2",
+              "primitiveId": "aba047a336e70261"
+            },
+            {
+              "designator": "R1",
+              "pin": "2",
+              "primitiveId": "5dfae2e13a065f41"
+            },
+            {
+              "designator": "R2",
+              "pin": "2",
+              "primitiveId": "0e84fc4b70d4c326"
+            }
+          ]
+        },
+        {
+          "net": "+3V3",
+          "pins": [
+            {
+              "designator": "U1",
+              "pin": "2",
+              "primitiveId": "f842034d9c067550"
+            },
+            {
+              "designator": "U1",
+              "pin": "4",
+              "primitiveId": "f842034d9c067550"
+            },
+            {
+              "designator": "C2",
+              "pin": "1",
+              "primitiveId": "aba047a336e70261"
+            }
+          ]
+        },
+        {
+          "net": "CC1",
+          "pins": [
+            {
+              "designator": "J1",
+              "pin": "A5",
+              "primitiveId": "084fc962f453eff1"
+            },
+            {
+              "designator": "R1",
+              "pin": "1",
+              "primitiveId": "5dfae2e13a065f41"
+            }
+          ]
+        },
+        {
+          "net": "CC2",
+          "pins": [
+            {
+              "designator": "J1",
+              "pin": "B5",
+              "primitiveId": "084fc962f453eff1"
+            },
+            {
+              "designator": "R2",
+              "pin": "1",
+              "primitiveId": "0e84fc4b70d4c326"
+            }
+          ]
+        }
+      ]
+    },
+    "ok": true,
+    "value": {
+      "ok": true,
+      "schematicName": "Schematic1",
+      "pageName": "P1",
+      "wired": 24,
+      "total": 24,
+      "results": [
+        {
+          "net": "VIN",
+          "designator": "J1",
+          "pin": "A4B9",
+          "ok": true,
+          "wireId": "91daf7aeb9bf686b",
+          "from": [
+            765,
+            1245
+          ],
+          "to": [
+            725,
+            1245
+          ]
+        },
+        {
+          "net": "VIN",
+          "designator": "J1",
+          "pin": "B4A9",
+          "ok": true,
+          "wireId": "2e43f68654b21aab",
+          "from": [
+            765,
+            1155
+          ],
+          "to": [
+            725,
+            1155
+          ]
+        },
+        {
+          "net": "VIN",
+          "designator": "C1",
+          "pin": "2",
+          "ok": true,
+          "wireId": "f8fb3759f54763a7",
+          "from": [
+            2420,
+            1200
+          ],
+          "to": [
+            2460,
+            1200
+          ]
+        },
+        {
+          "net": "VIN",
+          "designator": "C3",
+          "pin": "2",
+          "ok": true,
+          "wireId": "6d91fb1767d354fe",
+          "from": [
+            3620,
+            1200
+          ],
+          "to": [
+            3660,
+            1200
+          ]
+        },
+        {
+          "net": "VIN",
+          "designator": "U1",
+          "pin": "3",
+          "ok": true,
+          "wireId": "8f6f9dddd59d486f",
+          "from": [
+            4740,
+            1190
+          ],
+          "to": [
+            4700,
+            1190
+          ]
+        },
+        {
+          "net": "GND",
+          "designator": "J1",
+          "pin": "A1B12",
+          "ok": true,
+          "wireId": "61952a629d6358cc",
+          "from": [
+            765,
+            1255
+          ],
+          "to": [
+            725,
+            1255
+          ]
+        },
+        {
+          "net": "GND",
+          "designator": "J1",
+          "pin": "B1A12",
+          "ok": true,
+          "wireId": "733c5d88f25eff4c",
+          "from": [
+            765,
+            1145
+          ],
+          "to": [
+            725,
+            1145
+          ]
+        },
+        {
+          "net": "GND",
+          "designator": "J1",
+          "pin": "1",
+          "ok": true,
+          "wireId": "7efd7ccf98ca1038",
+          "from": [
+            835,
+            1145
+          ],
+          "to": [
+            875,
+            1145
+          ]
+        },
+        {
+          "net": "GND",
+          "designator": "J1",
+          "pin": "2",
+          "ok": true,
+          "wireId": "0ff2693923b81d20",
+          "from": [
+            835,
+            1155
+          ],
+          "to": [
+            875,
+            1155
+          ]
+        },
+        {
+          "net": "GND",
+          "designator": "J1",
+          "pin": "3",
+          "ok": true,
+          "wireId": "af46ce9c22666539",
+          "from": [
+            835,
+            1165
+          ],
+          "to": [
+            875,
+            1165
+          ]
+        },
+        {
+          "net": "GND",
+          "designator": "J1",
+          "pin": "4",
+          "ok": true,
+          "wireId": "ff115e719b79b332",
+          "from": [
+            835,
+            1175
+          ],
+          "to": [
+            875,
+            1175
+          ]
+        },
+        {
+          "net": "GND",
+          "designator": "C1",
+          "pin": "1",
+          "ok": true,
+          "wireId": "b12aff5e35b4ab80",
+          "from": [
+            2380,
+            1200
+          ],
+          "to": [
+            2340,
+            1200
+          ]
+        },
+        {
+          "net": "GND",
+          "designator": "C3",
+          "pin": "1",
+          "ok": true,
+          "wireId": "e179cc436cfd4074",
+          "from": [
+            3580,
+            1200
+          ],
+          "to": [
+            3540,
+            1200
+          ]
+        },
+        {
+          "net": "GND",
+          "designator": "U1",
+          "pin": "1",
+          "ok": true,
+          "wireId": "e433f0ae11ccf9db",
+          "from": [
+            4740,
+            1210
+          ],
+          "to": [
+            4700,
+            1210
+          ]
+        },
+        {
+          "net": "GND",
+          "designator": "C2",
+          "pin": "2",
+          "ok": true,
+          "wireId": "2d61d2e809bcf195",
+          "from": [
+            6220,
+            1200
+          ],
+          "to": [
+            6260,
+            1200
+          ]
+        },
+        {
+          "net": "GND",
+          "designator": "R1",
+          "pin": "2",
+          "ok": true,
+          "wireId": "1cb57b778510be1a",
+          "from": [
+            7420,
+            1200
+          ],
+          "to": [
+            7460,
+            1200
+          ]
+        },
+        {
+          "net": "GND",
+          "designator": "R2",
+          "pin": "2",
+          "ok": true,
+          "wireId": "3dfa784f036fac52",
+          "from": [
+            7420,
+            1800
+          ],
+          "to": [
+            7460,
+            1800
+          ]
+        },
+        {
+          "net": "+3V3",
+          "designator": "U1",
+          "pin": "2",
+          "ok": true,
+          "wireId": "71288e5406f68278",
+          "from": [
+            4740,
+            1200
+          ],
+          "to": [
+            4700,
+            1200
+          ]
+        },
+        {
+          "net": "+3V3",
+          "designator": "U1",
+          "pin": "4",
+          "ok": true,
+          "wireId": "f59a90100c4c995c",
+          "from": [
+            4850,
+            1200
+          ],
+          "to": [
+            4890,
+            1200
+          ]
+        },
+        {
+          "net": "+3V3",
+          "designator": "C2",
+          "pin": "1",
+          "ok": true,
+          "wireId": "afd89472d664b12a",
+          "from": [
+            6180,
+            1200
+          ],
+          "to": [
+            6140,
+            1200
+          ]
+        },
+        {
+          "net": "CC1",
+          "designator": "J1",
+          "pin": "A5",
+          "ok": true,
+          "wireId": "56183f1e6257c366",
+          "from": [
+            765,
+            1225
+          ],
+          "to": [
+            725,
+            1225
+          ]
+        },
+        {
+          "net": "CC1",
+          "designator": "R1",
+          "pin": "1",
+          "ok": true,
+          "wireId": "ef237a48562699ad",
+          "from": [
+            7380,
+            1200
+          ],
+          "to": [
+            7340,
+            1200
+          ]
+        },
+        {
+          "net": "CC2",
+          "designator": "J1",
+          "pin": "B5",
+          "ok": true,
+          "wireId": "e35aa566a0df74d5",
+          "from": [
+            765,
+            1165
+          ],
+          "to": [
+            725,
+            1165
+          ]
+        },
+        {
+          "net": "CC2",
+          "designator": "R2",
+          "pin": "1",
+          "ok": true,
+          "wireId": "04979fd32d8e8fa4",
+          "from": [
+            7380,
+            1800
+          ],
+          "to": [
+            7340,
+            1800
+          ]
+        }
+      ]
+    },
+    "error": null
+  },
+  {
+    "step": "verify_netlist",
+    "recipe": "verify_netlist",
+    "args": {
+      "schematicUuid": "432914400d0b3424"
+    },
+    "ok": true,
+    "value": {
+      "ok": true,
+      "pageName": "P1",
+      "componentCount": 7,
+      "pinCount": 30,
+      "pins": {
+        "J1": {
+          "1": "GND",
+          "2": "GND",
+          "3": "GND",
+          "4": "GND",
+          "A1B12": "GND",
+          "A4B9": "VIN",
+          "B8": "",
+          "A5": "CC1",
+          "B7": "",
+          "A6": "",
+          "A7": "",
+          "B6": "",
+          "A8": "",
+          "B5": "CC2",
+          "B4A9": "VIN",
+          "B1A12": "GND"
+        },
+        "C1": {
+          "1": "GND",
+          "2": "VIN"
+        },
+        "C3": {
+          "1": "GND",
+          "2": "VIN"
+        },
+        "U1": {
+          "1": "GND",
+          "2": "+3V3",
+          "3": "VIN",
+          "4": "+3V3"
+        },
+        "C2": {
+          "1": "+3V3",
+          "2": "GND"
+        },
+        "R1": {
+          "1": "CC1",
+          "2": "GND"
+        },
+        "R2": {
+          "1": "CC2",
+          "2": "GND"
+        }
+      }
+    },
+    "error": null
+  },
+  {
+    "step": "sync_pcb",
+    "recipe": "sync_pcb",
+    "args": {
+      "boardName": "Board1"
+    },
+    "ok": true,
+    "value": {
+      "ok": true,
+      "created": false,
+      "pcbUuid": "58d4e069ae3c2058",
+      "pcbName": "PCB1",
+      "boardName": "Board1",
+      "imported": true,
+      "componentCount": 7,
+      "designators": [
+        "C1",
+        "C2",
+        "C3",
+        "J1",
+        "R1",
+        "R2",
+        "U1"
+      ]
+    },
+    "error": null
+  },
+  {
+    "step": "board_outline",
+    "recipe": "board_outline",
+    "args": {
+      "pcbUuid": "58d4e069ae3c2058",
+      "x": 200,
+      "y": 400,
+      "width": 8600,
+      "height": 3000
+    },
+    "ok": true,
+    "value": {
+      "ok": true,
+      "primitiveId": "2a28cb0ebc8bfb8c",
+      "layer": 11,
+      "rect": {
+        "x": 200,
+        "y": 400,
+        "width": 8600,
+        "height": 3000
+      }
+    },
+    "error": null
+  },
+  {
+    "step": "layout_route",
+    "recipe": "layout_route",
+    "args": {
+      "pcbUuid": "58d4e069ae3c2058",
+      "layers": [
+        1,
+        2
+      ]
+    },
+    "ok": true,
+    "value": {
+      "ok": true,
+      "outlineCount": 1,
+      "layout": {
+        "success": true,
+        "placed": 7,
+        "failed": [],
+        "durationMs": 2172
+      },
+      "routing": {
+        "success": true,
+        "routedNets": 5,
+        "totalNets": 5,
+        "failedNets": [],
+        "durationMs": 15899
+      },
+      "saved": true
+    },
+    "error": null
+  },
+  {
+    "step": "drc",
+    "recipe": "drc",
+    "args": {
+      "pcbUuid": "58d4e069ae3c2058"
+    },
+    "ok": true,
+    "value": {
+      "ok": true,
+      "passed": true,
+      "categoryCount": 0,
+      "violationCount": 0,
+      "categories": [],
+      "raw": []
+    },
+    "error": null
+  }
+]
