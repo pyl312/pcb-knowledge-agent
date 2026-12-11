@@ -6,10 +6,9 @@ import argparse
 import sys
 from pathlib import Path
 
-from . import audit, lceda
-from .config import SCENE_DIRS, resolve_case
-from .knowledge import extract_requirement, extract_rule_ids, load_rules, validate
-from .prompt import build_prompt
+from . import audit, lceda, runner
+from .config import SCENE_DIRS
+from .knowledge import load_rules, validate
 from .retrieval import detect_scene, retrieve
 
 
@@ -19,25 +18,6 @@ def _console() -> None:
         sys.stderr.reconfigure(encoding="utf-8", errors="replace")
     except (AttributeError, ValueError):
         pass
-
-
-def _select_rules(case: str, k: int) -> tuple[list, str, str]:
-    case_dir = resolve_case(case)
-    requirement = extract_requirement(case_dir / "prompt.md")
-    rules = load_rules()
-
-    declared = extract_rule_ids((case_dir / "prompt.md").read_text(encoding="utf-8"))
-    if declared:
-        by_id = {rule.id: rule for rule in rules}
-        missing = [rule_id for rule_id in declared if rule_id not in by_id]
-        if missing:
-            raise SystemExit(f"案例声明的规则不存在：{', '.join(missing)}")
-        return [by_id[rule_id] for rule_id in declared], detect_scene(requirement) or "", requirement
-
-    scene = detect_scene(requirement)
-    if scene is None:
-        raise SystemExit("无法从需求中识别场景，请用 --scene 指定（power / mcu / usb）")
-    return retrieve(rules, scene, requirement, k=k), scene, requirement
 
 
 def cmd_doctor(args) -> int:
@@ -59,44 +39,53 @@ def cmd_doctor(args) -> int:
 
 
 def cmd_retrieve(args) -> int:
-    rules = load_rules()
     if args.case:
-        selected, scene, requirement = _select_rules(args.case, args.k)
+        selected, scene, _ = runner.select_rules(args.case, k=args.k)
     else:
         requirement = args.text or ""
         scene = args.scene or detect_scene(requirement)
         if scene is None:
             print("无法识别场景，请用 --scene 指定，或补充 --text")
             return 1
-        selected = retrieve(rules, scene, requirement, k=args.k)
+        selected = retrieve(load_rules(), scene, requirement, k=args.k)
 
     print(f"场景：{scene}")
     print(f"命中规则：{len(selected)} 条")
     for index, rule in enumerate(selected, start=1):
-        rule_text = rule.section("规则")
         print(f"{index}. {rule.id}（{rule.priority}）{'/'.join(rule.tags)}")
-        print(f"   {rule_text[:110]}")
+        print(f"   {rule.section('规则')[:110]}")
     return 0
 
 
 def cmd_prompt(args) -> int:
-    if args.knowledge == "off":
-        selected, scene, requirement = [], "", ""
-        case_dir = resolve_case(args.case)
-        requirement = extract_requirement(case_dir / "prompt.md")
-        scene = detect_scene(requirement) or ""
-    else:
-        selected, scene, requirement = _select_rules(args.case, args.k)
-
-    text = build_prompt(args.mode, requirement, selected, scene)
+    text, rules, scene, _ = runner.build_case_prompt(
+        args.case, mode=args.mode, knowledge=args.knowledge, k=args.k
+    )
 
     if args.out:
         target = Path(args.out)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(text + "\n", encoding="utf-8")
-        print(f"已写入：{target}（{len(selected)} 条规则）")
+        print(f"已写入：{target}（{len(rules)} 条规则）")
     else:
         print(text)
+    return 0
+
+
+def cmd_run(args) -> int:
+    out_dir = runner.run_case(
+        case=args.case,
+        provider=args.model,
+        knowledge=args.knowledge,
+        mode=args.mode,
+        k=args.k,
+        dry_run=args.dry_run,
+    )
+    print(f"输出目录：{out_dir}")
+    if args.dry_run:
+        print("dry-run：已生成提示词与运行记录，未调用模型。")
+    else:
+        print("已调用模型，回复写入 response.md，记录写入 run-log.md。")
     return 0
 
 
@@ -160,6 +149,15 @@ def build_parser() -> argparse.ArgumentParser:
     prompt_cmd.add_argument("--k", type=int, default=8)
     prompt_cmd.add_argument("--out")
     prompt_cmd.set_defaults(handler=cmd_prompt)
+
+    run_cmd = sub.add_parser("run", help="跑一个案例分组（A=不注入，B=注入）")
+    run_cmd.add_argument("--case", required=True)
+    run_cmd.add_argument("--model", choices=["deepseek", "minimax"], default="deepseek")
+    run_cmd.add_argument("--knowledge", choices=["on", "off"], default="on")
+    run_cmd.add_argument("--mode", choices=["design", "review"], default="design")
+    run_cmd.add_argument("--k", type=int, default=8)
+    run_cmd.add_argument("--dry-run", action="store_true")
+    run_cmd.set_defaults(handler=cmd_run)
 
     audit_cmd = sub.add_parser("audit", help="生成 A/B 对比报告")
     audit_cmd.add_argument("--case", required=True)
