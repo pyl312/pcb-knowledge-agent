@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
-from . import audit, lceda, runner
+from . import audit, eda, lceda, runner
 from .config import SCENE_DIRS
 from .knowledge import load_rules, validate
 from .retrieval import detect_scene, retrieve
@@ -109,6 +110,38 @@ def cmd_audit(args) -> int:
     return 0
 
 
+def cmd_build(args) -> int:
+    out_dir = eda.build(
+        case=args.case,
+        bom_path=args.bom,
+        session=args.session,
+        headless=not args.visible,
+        dry_run=args.dry_run,
+    )
+    print(f"输出目录：{out_dir}")
+    if args.dry_run:
+        print("dry-run：只生成计划，未调用客户端。")
+        return 0
+
+    results = out_dir / "results.json"
+    if not results.exists():
+        return 1
+
+    steps = json.loads(results.read_text(encoding="utf-8"))
+    for step in steps:
+        verdict = "通过" if step["ok"] else f"失败（{step['error']}）"
+        print(f"{step['step']:<18}{verdict}")
+
+    drc = next((step for step in steps if step["step"] == "drc" and step["ok"]), None)
+    if drc:
+        value = drc["value"]
+        if value.get("passed"):
+            print("DRC：无违规")
+        else:
+            print(f"DRC：未通过（{value.get('violationCount')} 项，多为未布线导致）")
+    return 0 if all(step["ok"] for step in steps) else 1
+
+
 def cmd_selfcheck(args) -> int:
     rules = load_rules()
     issues = validate(rules)
@@ -169,6 +202,14 @@ def build_parser() -> argparse.ArgumentParser:
     audit_cmd.add_argument("--note", help="评估范围说明（写入报告开头）")
     audit_cmd.add_argument("--out")
     audit_cmd.set_defaults(handler=cmd_audit)
+
+    build_cmd = sub.add_parser("build", help="按 BOM 在真实客户端里建板（invoke 链路）")
+    build_cmd.add_argument("--case", required=True)
+    build_cmd.add_argument("--bom", help="BOM JSON 路径，默认 cases/<case>/bom.json")
+    build_cmd.add_argument("--session", help="复用已有会话；省略则新开无头会话")
+    build_cmd.add_argument("--visible", action="store_true", help="新开会话时显示窗口（默认无头）")
+    build_cmd.add_argument("--dry-run", action="store_true")
+    build_cmd.set_defaults(handler=cmd_build)
 
     selfcheck = sub.add_parser("selfcheck", help="校验知识库结构与命名")
     selfcheck.set_defaults(handler=cmd_selfcheck)
