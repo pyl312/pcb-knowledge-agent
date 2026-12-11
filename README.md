@@ -4,7 +4,7 @@
 > 赛道：AI Agent 赛道 / 独立 Agent
 > 统一话题：`#嘉立创EDA AI生态热身赛`
 
-> 当前状态：**M2 进行中**。知识库 v1、案例 1 A/B 对照、以及基于 `lceda-pro invoke` 的真实建板链路（建工程 → 放器件 → 连线 → 导入 PCB → DRC）已跑通并留有原始回包记录；Gerber/BOM 导出与 PCB 布线尚未完成，详见 [docs/limitations.md](docs/limitations.md)。
+> 当前状态：**M2 进行中**。知识库 v1、案例 1 A/B 对照、以及基于 `lceda-pro invoke` 的真实建板链路（建工程 → 放器件 → 连线 → 导入 PCB → 板框 → 自动布局布线 → DRC 0 违规）已跑通并留有原始回包记录；Gerber/BOM 导出、四层叠层与他人复核尚未完成，详见 [docs/limitations.md](docs/limitations.md)。
 
 ## 一、项目简介
 
@@ -107,13 +107,15 @@ python -m agent build --case cases/case1-ldo --dry-run   # 先看计划，不动
 python -m agent build --case cases/case1-ldo             # 新开无头会话真实执行
 ```
 
-`build` 依次执行 `ensure_project → ensure_schematic → place_parts → wire_nets → verify_netlist → sync_pcb → drc`，每一步都是 `agent/recipes/*.js` 在编辑器命令空间里的真实调用；结果写入 `cases/<案例>/invoke-runs/<时间>/`：
+`build` 依次执行 `ensure_project → ensure_schematic → place_parts → wire_nets → verify_netlist → sync_pcb → board_outline → layout_route → drc`，每一步都是 `agent/recipes/*.js` 在编辑器命令空间里的真实调用；结果写入 `cases/<案例>/invoke-runs/<时间>/`：
 
 - `plan.md`：步骤、器件清单、网络清单；
 - `results.json`：每步 invoke 原始回包；
 - `run-log.md`：事实核对与"未覆盖项"。
 
-输入由 `cases/<案例>/bom.json` 描述（位号、立创编号、坐标、网络与引脚）。当前实测结论：7 个器件放置成功、24 个引脚网络比对 0 不符、PCB 导入 7 个位号；DRC 因未布线返回 24 项 `Connection Error`，未通过项照实记录。
+`agent/recipes/` 里另有 `probe.js`（只读探查当前会话的工程与文档）和 `open_project.js`（按工程 UUID 重新打开），用于排障。
+
+输入由 `cases/<案例>/bom.json` 描述（位号、立创编号、坐标、网络与引脚、板框矩形）。最近一次实测（[run-log](cases/case1-ldo/invoke-runs/20261211-155718/run-log.md)）：7 个器件放置成功、24 个引脚网络比对 0 不符、自动布局 7/7、自动布线 5/5 网络布通、**DRC passed=true 且 0 违规**；未做四层叠层、未导出 Gerber/BOM/坐标文件，详见 [docs/limitations.md](docs/limitations.md)。
 
 ## 六、知识库格式
 

@@ -34,13 +34,14 @@
 
 ## 四、invoke 建板链路（2026-12-11 实测）
 
-`python -m agent build --case cases/case1-ldo` 已在真实客户端跑通：建工程 → 建原理图 → 放置 7 个器件 → 24 个引脚引出短线 → 回读网表比对 → PCB 导入变更 → DRC。以下限制均来自实测回包，不得省略：
+`python -m agent build --case cases/case1-ldo` 已在真实客户端跑通：建工程 → 建原理图 → 放置 7 个器件 → 24 个引脚引出短线 → 回读网表比对 → PCB 导入变更 → 建板框 → 自动布局 7/7 → 自动布线 5/5 → DRC `passed=true`（0 违规）。以下限制均来自实测回包，不得省略：
 
 1. **只能在线模式**：本机 `lceda-pro mode query` 返回 `ONLINE`，而在线模式不可切换；工程建在账号云端，不会生成本地 `.eprj3` 目录，因此仓库里只有 invoke 原始回包与 `invoke-runs/<时间>/` 记录，没有可直接打开的工程文件；
 2. **工程名必须唯一**：`dmt_Project.createProject` 遇到同名工程直接返回空 UUID（不报错），表现为"静默失败"。`build` 会在友好名后追加时间戳规避，但重复清理工程仍需手动处理；
 3. **新会话需预热**：`open` 返回后立即调用 `createProject` 会连续返回空 UUID，脚本里用 2 s 预热 + 最多 4 次重试解决；
 4. **连线只是网络名连通**：`sch_SourcePrimitiveWire.add` 只画了 40mil 引出短线，靠同名网络完成电气连通；未按信号流向布局，未做完整走线，网表比对只证明引脚归属于预期网络；
-5. **PCB 未布线**：`pcb_Document.importChanges` 只把器件与网络导入 PCB，未布线。实测 DRC `passed=false`，`Connection Error` 24 项，属预期缺口，日志按原样记录；
-6. **导出被对话框阻断**：`sys_FileSystem.saveFile` 会弹系统保存对话框，无头会话无法交互，因此 Gerber/BOM/坐标文件均未导出；`pcb_ManufactureData.getGerberFile` 可拿到文件对象，但落盘仍卡在同一步；
-7. **库存在性 ≠ 有货**：`lib_Device.getByLcscIds` 只能确认立创库里有该编号及封装，不返回库存与价格；"贴片库有货"必须在立创商城页面人工确认；
-8. **会话会堆积**：每次 `build` 默认新开无头会话（`origin=cli`），需要时用 `lceda-pro session close --session <id>` 清理，或复用 `--session`。
+5. **没有板框时布局/布线会挂起**：实测未建板框直接调 `pcb_Document.autoLayout()` / `autoRouting()`，120–600 s 均不返回；先在板框层（11）用 `pcb_PrimitivePolyline.create` 画闭合矩形后，布局 2.5 s、布线 17 s 完成（7 个器件、5/5 网络）。这是本次最关键的踩坑，`layout_route` 脚本会先检查板框再执行；
+6. **只布两层**：`autoRouting` 传入 `layers: [1, 2]`（顶层/底层），四层叠层未配置，案例要求的四层板未落实；
+7. **导出被对话框阻断**：`sys_FileSystem.saveFile` 会弹系统保存对话框，无头会话无法交互，因此 Gerber/BOM/坐标文件均未导出；`pcb_ManufactureData.getGerberFile` 可拿到文件对象，但落盘仍卡在同一步；
+8. **库存在性 ≠ 有货**：`lib_Device.getByLcscIds` 只能确认立创库里有该编号及封装，不返回库存与价格；"贴片库有货"必须在立创商城页面人工确认；
+9. **会话会堆积**：每次 `build` 默认新开无头会话（`origin=cli`），需要时用 `lceda-pro session close --session <id>` 清理，或复用 `--session`；被布线任务卡住的会话必须丢弃，不能继续复用。
