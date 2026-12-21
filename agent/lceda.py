@@ -126,6 +126,10 @@ def invoke(
         raise ValueError("必须提供 code 或 code_file")
     if args is not None:
         command += ["--args", json.dumps(args, ensure_ascii=False)]
+    # CLI 的 invoke 预算独立于子进程超时，默认只有 60s；不转发会让长步骤在 60s 被截断。
+    # 留 2s 余量，让 CLI 自己的超时回包先返回，而不是被子进程强杀成无结构输出。
+    budget_ms = max(1000, timeout * 1000 - 2000)
+    command += ["--timeout", str(budget_ms)]
     return run(command, timeout=timeout, dry_run=dry_run)
 
 
