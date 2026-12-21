@@ -6,7 +6,7 @@
 
 | 厂商 | 模型 | 接入方式 | 角色 | 状态 |
 |---|---|---|---|---|
-| DeepSeek（深度求索） | 以实测版本为准 | 云端 API | 保底验证 | 待接入 |
+| DeepSeek（深度求索） | `deepseek-chat` | 云端 API（OpenAI 兼容） | 保底验证 | 已接入：案例 1 A/B、资料提炼已实测；案例 2/3 与完整三案例验证未完成 |
 | MiniMax | 以实测版本为准 | 云端 API | 保底验证 | 待接入 |
 | Anthropic（Claude） | 以实测版本为准 | 云端 API / Agent 宿主 | 扩展验证 | 视预算 |
 
@@ -14,7 +14,7 @@
 
 | 厂商 | 模型名称及版本 | 接入方式 | 测试样例 | 运行命令 | 预期结果 | 实际结果 | 是否通过 |
 |---|---|---|---|---|---|---|---|
-| DeepSeek |  |  | 案例 1/2/3 |  | DRC = 0、规范违反项 ≤5 |  |  |
+| DeepSeek | `deepseek-chat`（API 未返回更细版本号） | 云端 API（OpenAI 兼容） | 案例 1（文本级 A/B）+ ESP32-C3 资料提炼 | `python -m agent run --case cases/case1-ldo --model deepseek --knowledge off/on`；`python -m agent extract --source knowledge/_sources/esp32c3-pcb-layout-excerpt.md --scene mcu --max 4` | 方案覆盖规范、不编造子命令；提炼条目通过校验且 citation 匹配原文 | 案例 1 修复后 A 组不符合 6 项、B 组 0 项（见 `cases/case1-ldo/ab-report.md`）；提炼写入 4 条、citation 4/4 匹配（见 `knowledge/_extract-runs/20261222-015737-mcu/run-log.md`）；案例 2/3 未测 | 部分通过（案例 2/3 与 MiniMax/Claude 未测） |
 | MiniMax |  |  | 案例 1/2/3 |  | DRC = 0、规范违反项 ≤5 |  |  |
 | Claude |  |  | 案例 1/2/3 |  | DRC = 0、规范违反项 ≤5 |  |  |
 

@@ -6,7 +6,7 @@
 > 赛道：AI Agent 赛道 / 独立 Agent
 > 上方话题为赛事统一参赛话题，按提交要求完整保留，请勿删改。
 
-> 当前状态：**M2 进行中**。知识库 v1、案例 1 A/B 对照、以及基于 `lceda-pro invoke` 的真实建板链路（建工程 → 放器件 → 连线 → 导入 PCB → 板框 → 四层铜箔 → 自动布局布线 → DRC 0 违规）已跑通并留有原始回包记录；物理叠层参数（板厚/介质/阻抗）、Gerber/BOM 导出与人工复核尚未完成，详见 [docs/limitations.md](docs/limitations.md)。
+> 当前状态：**M2 收尾**。知识库 34 条（power 14 / mcu 12 / usb 8，含 4 条由 `agent extract` 从公开资料提炼并带 citation 的条目）、案例 1 文本级 A/B 对照、以及基于 `lceda-pro invoke` 的真实建板链路（建工程 → 放器件 → 连线 → 导入 PCB → 板框 → 四层铜箔 → 自动布局布线 → DRC 0 违规）已跑通并留有原始记录；案例 2/3、物理叠层参数、Gerber/BOM 导出、人工复核与演示视频尚未完成，详见 [docs/limitations.md](docs/limitations.md)。
 
 ## 一、项目简介
 
