@@ -1,0 +1,55 @@
+{
+  "source": "esp32c3-pcb-layout-excerpt.md",
+  "scene": "mcu",
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "replayed": false,
+  "time": "20261222-015737",
+  "entries": [
+    {
+      "id": "mcu-power-trace-001",
+      "priority": "high",
+      "tags": [
+        "电源走线",
+        "线宽",
+        "四层板"
+      ],
+      "citationVerified": true,
+      "file": "knowledge\\mcu\\mcu-power-trace-001.md"
+    },
+    {
+      "id": "mcu-power-decoupling-001",
+      "priority": "high",
+      "tags": [
+        "去耦电容",
+        "ESD",
+        "电源输入"
+      ],
+      "citationVerified": true,
+      "file": "knowledge\\mcu\\mcu-power-decoupling-001.md"
+    },
+    {
+      "id": "mcu-ground-via-001",
+      "priority": "high",
+      "tags": [
+        "接地过孔",
+        "地平面",
+        "芯片底部焊盘"
+      ],
+      "citationVerified": true,
+      "file": "knowledge\\mcu\\mcu-ground-via-001.md"
+    },
+    {
+      "id": "mcu-crystal-layout-002",
+      "priority": "high",
+      "tags": [
+        "晶振",
+        "时钟走线",
+        "地平面"
+      ],
+      "citationVerified": true,
+      "file": "knowledge\\mcu\\mcu-crystal-layout-002.md"
+    }
+  ],
+  "skipped": []
+}

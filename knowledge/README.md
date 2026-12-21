@@ -69,7 +69,7 @@ source: 通用硬件设计规范（整理）
 | power-inductor-rating-001 | 电感额定电流与饱和 | high |
 | power-creepage-001 | 爬电距离与电气间隙 | high |
 
-### MCU 场景（8 条）
+### MCU 场景（12 条）
 
 | id | 主题 | 优先级 |
 |---|---|---|
@@ -81,6 +81,12 @@ source: 通用硬件设计规范（整理）
 | mcu-boot-001 | BOOT 启动电平配置 | high |
 | mcu-analog-power-001 | VDDA 模拟电源滤波 | medium |
 | mcu-unused-pin-001 | 未用引脚处理 | low |
+| mcu-power-trace-001 | 电源走线线宽与过孔 | high |
+| mcu-power-decoupling-001 | 电源入口电容与去耦过孔 | high |
+| mcu-ground-via-001 | 芯片底部接地过孔数量 | high |
+| mcu-crystal-layout-002 | 晶振间距与下方禁布线 | high |
+
+后 4 条由 `python -m agent extract` 从 ESP32-C3 硬件设计指南原文提炼（2026-12-22），来源与 citation 见各条目，**未经人工审核**。
 
 ### USB 场景（8 条）
 
@@ -95,7 +101,7 @@ source: 通用硬件设计规范（整理）
 | usb-diff-routing-001 | 差分对换层与拐弯 | medium |
 | usb-common-mode-001 | 共模电感使用 | low |
 
-合计 30 条（power 14 / mcu 8 / usb 8）。
+合计 34 条（power 14 / mcu 12 / usb 8）。
 
 ## 四、检索与注入约定（MVP）
 
@@ -105,6 +111,16 @@ source: 通用硬件设计规范（整理）
 4. 进阶阶段再引入向量检索，MVP 阶段不引入额外依赖。
 
 ## 五、新增条目流程
+
+### 方式 A：AI 从资料提炼
+
+```powershell
+python -m agent extract --source knowledge/_sources/<资料摘录>.md --scene mcu --max 4
+```
+
+写入的条目自动带 `source`、`citation` 与「来源」章节，提炼记录保存在 `knowledge/_extract-runs/<时间>-<场景>/`。提炼后对照 `citation` 人工复核，再更新本文件索引。
+
+### 方式 B：人工编写
 
 1. 复制 [_template.md](_template.md)，按 `场景-主题-序号` 命名文件；
 2. 填写 YAML 元数据，确保 `id` 唯一、`scene` 与目录一致；
