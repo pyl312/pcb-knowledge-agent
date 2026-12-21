@@ -41,6 +41,8 @@ pcb-knowledge-agent/
 │   └── recipes/          # invoke 建板脚本（JS，在编辑器命令空间执行）
 ├── knowledge/            # 知识库条目（Markdown + YAML 前置元数据）
 │   ├── _template.md      # 规范条目模板
+│   ├── _sources/         # AI 提炼所用的原始资料摘录（含出处）
+│   ├── _extract-runs/    # 提炼记录（提示词、模型回复、写入清单）
 │   ├── power/
 │   ├── mcu/
 │   └── usb/
@@ -102,7 +104,16 @@ python -m agent run --case cases/case1-ldo --knowledge on  --model deepseek
 python -m agent audit --case cases/case1-ldo --model deepseek --a <A>.json --b <B>.json --b-rules <规则id...>
 ```
 
-5. 让 Agent 在真实客户端里建板（需要客户端已登录）：
+5. 从资料文本用 AI 提炼新规范条目（需要模型 API Key）：
+
+```powershell
+python -m agent extract --source knowledge/_sources/esp32c3-pcb-layout-excerpt.md --scene mcu --dry-run  # 先看提炼提示词
+python -m agent extract --source knowledge/_sources/esp32c3-pcb-layout-excerpt.md --scene mcu --max 4     # 真实调用模型
+```
+
+`extract` 把模型回复解析为条目、按模板渲染后用现有校验器回读检查，合规的写入 `knowledge/<scene>/`；每条写入 `source`（资料文件名 + 时间 + 模型）与 `citation`（逐字原文引用），并核查 citation 是否真的出现在资料原文里（结果记入 `knowledge/_extract-runs/<时间>/run-log.md`）。重复 id 自动加序号，不合规条目丢弃并记录原因。加 `--from-response <文件>` 可回放已保存的模型回复而不调用模型。
+
+6. 让 Agent 在真实客户端里建板（需要客户端已登录）：
 
 ```powershell
 python -m agent build --case cases/case1-ldo --dry-run   # 先看计划，不动客户端
@@ -123,7 +134,7 @@ python -m agent build --case cases/case1-ldo             # 新开无头会话真
 
 每条规范为「Markdown + YAML 前置元数据」的单文件，模板见 [knowledge/_template.md](knowledge/_template.md)。
 
-字段约定：`id`、`scene`（power / mcu / usb）、`tags`、`priority`、`source`；正文固定四段：规则、正例、反例、检查方法，另附注入提示词片段。
+字段约定：`id`、`scene`（power / mcu / usb）、`tags`、`priority`、`source`；正文固定四段：规则、正例、反例、检查方法，另附注入提示词片段。经 `extract` 提炼的条目另含 `citation`（原文引用）与「来源」章节，便于人工复核。
 
 检索策略（MVP）：按 `scene` + `tags` 规则匹配，一次注入 5–8 条最相关规范；进阶阶段再引入向量检索。
 

@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import audit, eda, lceda, runner
+from . import audit, eda, extract as extract_mod, lceda, runner
 from .config import SCENE_DIRS
 from .knowledge import load_rules, validate
 from .retrieval import detect_scene, retrieve
@@ -142,6 +142,41 @@ def cmd_build(args) -> int:
     return 0 if all(step["ok"] for step in steps) else 1
 
 
+def cmd_extract(args) -> int:
+    try:
+        result = extract_mod.extract(
+            source_path=args.source,
+            scene=args.scene,
+            provider=args.model,
+            max_entries=args.max,
+            dry_run=args.dry_run,
+            from_response=args.from_response,
+        )
+    except (OSError, ValueError, RuntimeError) as exc:
+        print(f"提炼失败：{exc}")
+        return 1
+    print(f"输出目录：{result.out_dir}")
+    if result.dry_run:
+        print("dry-run：已生成提炼提示词与来源快照，未调用模型，未写入知识库。")
+        return 0
+
+    if result.entries:
+        print(f"已写入 {len(result.entries)} 条：")
+        for item in result.entries:
+            flag = "citation 已匹配原文" if item["citationVerified"] else "citation 未匹配原文，需人工核对"
+            print(f"- {item['id']}（{item['priority']}）→ {item['file']}；{flag}")
+    else:
+        print("没有条目通过校验，未写入知识库。")
+
+    if result.skipped:
+        print(f"丢弃 {len(result.skipped)} 条：")
+        for item in result.skipped:
+            print(f"- {item['id']}：{item['reason']}")
+
+    print("提示：提炼条目未经人工审核，请用 python -m agent selfcheck 复核结构并对照原文核查 citation。")
+    return 0 if result.entries else 1
+
+
 def cmd_selfcheck(args) -> int:
     rules = load_rules()
     issues = validate(rules)
@@ -210,6 +245,15 @@ def build_parser() -> argparse.ArgumentParser:
     build_cmd.add_argument("--visible", action="store_true", help="新开会话时显示窗口（默认无头）")
     build_cmd.add_argument("--dry-run", action="store_true")
     build_cmd.set_defaults(handler=cmd_build)
+
+    extract_cmd = sub.add_parser("extract", help="从资料文本 AI 提炼规范条目并写入知识库")
+    extract_cmd.add_argument("--source", required=True, help="资料文本文件（.txt/.md，UTF-8）")
+    extract_cmd.add_argument("--scene", choices=SCENE_DIRS, help="目标场景；省略时按资料文本自动识别")
+    extract_cmd.add_argument("--model", choices=["deepseek", "minimax"], default="deepseek")
+    extract_cmd.add_argument("--max", type=int, default=5, help="最多提炼条数，默认 5")
+    extract_cmd.add_argument("--dry-run", action="store_true", help="只生成提示词，不调用模型")
+    extract_cmd.add_argument("--from-response", help="回放已保存的模型回复文件（不调用模型，用于复现）")
+    extract_cmd.set_defaults(handler=cmd_extract)
 
     selfcheck = sub.add_parser("selfcheck", help="校验知识库结构与命名")
     selfcheck.set_defaults(handler=cmd_selfcheck)
