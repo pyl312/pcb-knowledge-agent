@@ -6,7 +6,7 @@
 > 赛道：AI Agent 赛道 / 独立 Agent
 > 上方话题为赛事统一参赛话题，按提交要求完整保留，请勿删改。
 
-> 当前状态：**M2 收尾**。知识库 34 条（power 14 / mcu 12 / usb 8，含 4 条由 `agent extract` 从公开资料提炼并带 citation 的条目）、案例 1 文本级 A/B 对照、以及基于 `lceda-pro invoke` 的真实建板链路（建工程 → 放器件 → 连线 → 导入 PCB → 板框 → 四层铜箔 → 自动布局布线 → DRC 0 违规）已跑通并留有原始记录；案例 2/3、物理叠层参数、Gerber/BOM 导出、人工复核与演示视频尚未完成，详见 [docs/limitations.md](docs/limitations.md)。
+> 当前状态：**M2 收尾、案例 2 已跑通**。知识库 34 条（power 14 / mcu 12 / usb 8，含 4 条由 `agent extract` 从公开资料提炼并带 citation 的条目）；案例 1、案例 2 均已通过 `lceda-pro invoke` 真实建板并 DRC 0 违规（案例 2：22 器件、71 引脚网表 0 不符、12/12 网络布通）；两案例文本级 A/B 已完成首轮（案例 1 下降 100%，案例 2 首轮下降 25%，检索覆盖缺口已定位）。案例 3、物理叠层参数、Gerber/BOM 导出、人工复核与演示视频尚未完成，详见 [docs/limitations.md](docs/limitations.md) 与 [docs/acceptance.md](docs/acceptance.md)。
 
 ## 一、项目简介
 
@@ -128,7 +128,7 @@ python -m agent build --case cases/case1-ldo             # 新开无头会话真
 
 `agent/recipes/` 里另有 `probe.js`（只读探查当前会话的工程与文档）和 `open_project.js`（按工程 UUID 重新打开），用于排障。
 
-输入由 `cases/<案例>/bom.json` 描述（位号、立创编号、坐标、网络与引脚、板框矩形、铜箔层数）。最近一次实测（[run-log](cases/case1-ldo/invoke-runs/20261211-165815/run-log.md)）：7 个器件放置成功、24 个引脚网络比对 0 不符、铜箔层数 2→4（Inner1/Inner2 启用且可布线）、自动布局 7/7、自动布线 5/5 网络布通、**DRC passed=true 且 0 违规**；物理叠层参数、Gerber/BOM/坐标文件导出仍未完成，详见 [docs/limitations.md](docs/limitations.md)。
+输入由 `cases/<案例>/bom.json` 描述（位号、立创编号、坐标、网络与引脚、板框矩形、铜箔层数）。案例 1 实测（[run-log](cases/case1-ldo/invoke-runs/20261211-165815/run-log.md)）：7 器件、24 引脚网络比对 0 不符、自动布局 7/7、布线 5/5、DRC 0 违规；案例 2 实测（[run-log](cases/case2-mcu/invoke-runs/20261228-193206/run-log.md)）：22 器件（CH32V203C8T6 等，编号均经立创库核实）、71 引脚 0 不符、自动布局 22/22、布线 12/12、DRC 0 违规。两案例物理叠层参数、Gerber/BOM/坐标文件导出仍未完成；案例 2 尚未做铺铜与晶振区物理约束，详见 [docs/limitations.md](docs/limitations.md)。
 
 ## 六、知识库格式
 
