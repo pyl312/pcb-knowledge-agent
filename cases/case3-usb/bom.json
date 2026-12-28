@@ -1,0 +1,63 @@
+{
+  "case": "case3-usb",
+  "boardName": "Board1",
+  "board": {
+    "x": 200,
+    "y": 400,
+    "width": 16000,
+    "height": 10000,
+    "copperLayers": 4,
+    "layers": [1, 2, 15, 16],
+    "note": "矩形板框，单位 10mil；copperLayers=4 启用 Inner1(15)/Inner2(16)；layers 为自动布线使用的层。设计口径：USB-C 受电端（Sink），VBUS 按 2A 设计，PTC 保持电流 3A（1.5 倍余量）"
+  },
+  "project": {
+    "friendlyName": "PCB-K 案例3 USB-C 设备接口板"
+  },
+  "parts": [
+    {"designator": "J1", "lcsc": "C165948", "note": "TYPE-C-31-M-12 16P 母座，受电端；A4B9/B4A9=VBUS，A1B12/B1A12=GND，A5=CC1，B5=CC2，A6/B6=DP1/DP2，A7/B7=DN1/DN2，固定脚1-4=EH", "x": 800, "y": 2000},
+    {"designator": "R1", "lcsc": "C23186", "note": "5.1kΩ 0603 ±1%，CC1 下拉（Rd）", "x": 2200, "y": 2700},
+    {"designator": "R2", "lcsc": "C23186", "note": "5.1kΩ 0603 ±1%，CC2 下拉（Rd）", "x": 2200, "y": 1300},
+    {"designator": "F1", "lcsc": "C495359", "note": "SMD1812P300SLR/24 自恢复保险丝，Ihold=3A/Itrip=6A/Vmax=24V，VBUS 入口保护（2A×1.5）", "x": 3600, "y": 3200},
+    {"designator": "D1", "lcsc": "C111248", "note": "SMBJ5.0A 单向 TVS，Vrwm=5V/Vclamp=9.2V/600W，VBUS 钳位，靠近连接器", "x": 3600, "y": 1200},
+    {"designator": "C1", "lcsc": "C15850", "note": "10uF/25V X5R 0805，VBUS 体电容（≥10uF，耐压≥1.5×5V）", "x": 4800, "y": 3200},
+    {"designator": "C2", "lcsc": "C14663", "note": "100nF/50V X7R 0603，VBUS 高频去耦", "x": 4800, "y": 2100},
+    {"designator": "D2", "lcsc": "C2687116", "note": "USBLC6-2SC6 双路 USB ESD（Vrwm=5V，SOT-23-6）：1/6=I/O1(D+)，3/4=I/O2(D-)，2=GND，5=VBUS", "x": 6400, "y": 2200},
+    {"designator": "J2", "lcsc": "C7423131", "note": "DS1023-1*4S21 1x4P 2.54mm 排针：1=VBUS，2=D-，3=D+，4=GND（GND 与 D+ 相邻），对接主控", "x": 13000, "y": 2000}
+  ],
+  "nets": [
+    {
+      "net": "VBUS_RAW",
+      "note": "USB-C VBUS（两面 A4B9/B4A9 短接）→ 保险丝输入",
+      "pins": [["J1", "A4B9"], ["J1", "B4A9"], ["F1", "1"]]
+    },
+    {
+      "net": "VBUS",
+      "note": "保险丝后：TVS、ESD VBUS 脚、10uF+100nF、排针",
+      "pins": [["F1", "2"], ["D1", "1"], ["D2", "5"], ["C1", "2"], ["C2", "2"], ["J2", "1"]]
+    },
+    {
+      "net": "GND",
+      "note": "连接器 GND 与 4 个屏蔽固定脚、TVS/ESD/电容/CC 电阻地、排针 GND",
+      "pins": [
+        ["J1", "A1B12"], ["J1", "B1A12"],
+        ["J1", "1"], ["J1", "2"], ["J1", "3"], ["J1", "4"],
+        ["D1", "2"], ["D2", "2"],
+        ["C1", "1"], ["C2", "1"],
+        ["R1", "2"], ["R2", "2"],
+        ["J2", "4"]
+      ]
+    },
+    {"net": "CC1", "note": "CC1(A5) → 独立 5.1k 下拉", "pins": [["J1", "A5"], ["R1", "1"]]},
+    {"net": "CC2", "note": "CC2(B5) → 独立 5.1k 下拉", "pins": [["J1", "B5"], ["R2", "1"]]},
+    {
+      "net": "DP",
+      "note": "D+：A6/B6 短接，经 ESD 通道 I/O1（1/6）到排针 3 脚",
+      "pins": [["J1", "A6"], ["J1", "B6"], ["D2", "1"], ["D2", "6"], ["J2", "3"]]
+    },
+    {
+      "net": "DN",
+      "note": "D-：A7/B7 短接，经 ESD 通道 I/O2（3/4）到排针 2 脚",
+      "pins": [["J1", "A7"], ["J1", "B7"], ["D2", "3"], ["D2", "4"], ["J2", "2"]]
+    }
+  ]
+}

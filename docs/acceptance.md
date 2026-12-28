@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | G1 | 结构化 PCB 设计知识库 v1，覆盖电源 / MCU 最小系统 / USB 接口防护 | 条目数 ≥30，每条含规则、正例、反例、检查方法、注入片段 | `knowledge/power`、`knowledge/mcu`、`knowledge/usb` | 已达标（34 条：power 14 / mcu 12 / usb 8；其中 4 条由 `agent extract` 从公开资料提炼，未经人工审核） |
 | G2 | 3 个可运行测试案例 | 一句需求出发生成原理图与 PCB；DRC = 0；BOM 每颗料含立创编号 | `cases/case1-ldo`、`cases/case2-mcu`、`cases/case3-usb` | 进行中（案例 1：7 器件、24 引脚、5/5 布线、DRC 0；案例 2 已跑通 invoke 建板：22 器件、71 引脚网表 0 不符、12/12 网络布通、DRC 0 违规，见 `cases/case2-mcu/invoke-runs/20261228-193206/`；两案例 Gerber/BOM/坐标均未导出，案例 2 未做铺铜/晶振约束/保险丝；案例 3 未开始） |
-| G3 | 每案例设置同模型、同需求、不启用知识库的对照组 | 知识库组规范违反项较对照组下降 ≥50%，检查项与结果可复核 | `cases/case1-ldo/ab-report.md`、`cases/case2-mcu/ab-report.md`、`reports/` | 进行中（案例 1 文本级 A/B：A 6 项/B 0 项；案例 2 共 4 轮：首轮 top-8 为 A 8/B 6=25.0% 仅流程验证，第 2–4 轮按 prompt 声明的 16 个规则 id 全量注入，**同口径 3 次中位 A=9/B=2，下降 77.8%，达 50% 线**；B 组 M4 负载电容未按选定晶振 CL 定值、M15 编号/库存仍失败，且均为文本判定非实物测量，见 `cases/case2-mcu/ab-report.md` 与 `ab-evidence.md`；案例 3 未开始） |
+| G3 | 每案例设置同模型、同需求、不启用知识库的对照组 | 知识库组规范违反项较对照组下降 ≥50%，检查项与结果可复核 | `cases/case1-ldo/ab-report.md`、`cases/case2-mcu/ab-report.md`、`reports/` | 进行中（案例 1 文本级 A/B：A 6 项/B 0 项；案例 2 共 4 轮：首轮 top-8 为 A 8/B 6=25.0% 仅流程验证，第 2–4 轮按 prompt 声明的 16 个规则 id 全量注入，**同口径 3 次中位 A=9/B=2，下降 77.8%，达 50% 线**；B 组 M4 负载电容未按选定晶振 CL 定值、M15 编号/库存仍失败，且均为文本判定非实物测量，见 `cases/case2-mcu/ab-report.md` 与 `ab-evidence.md`；案例 3 同口径 3 轮：A 9/9/10、B 均 4 项不符合，中位下降 **55.6%**（U8/U10 电流口径、U13 排针针序、U15 编号库存仍失败），见 `cases/case3-usb/ab-report.md`） |
 | G4 | 至少 2 家模型厂商实测通过 | 同一作品版本 + 同一组样例；记录模型名称/版本、接入方式、运行命令、预期与实际结果 | `docs/model-validation.md` | 进行中（DeepSeek `deepseek-chat` 已用于案例 1/2 A/B 与资料提炼；MiniMax、Claude 未接入；完整 3 案例验证未完成） |
 | G5 | 交付开源材料 | GitHub 公开仓库（中文 README、目标验收表、安装与复现说明）+ 演示视频 | 仓库根目录 + 视频链接 | 进行中（仓库、README、验收表、限制说明已就绪；演示视频未录制） |
 
