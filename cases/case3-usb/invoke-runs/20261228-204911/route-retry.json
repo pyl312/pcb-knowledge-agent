@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "returncode": 0,
+  "value": {
+    "ok": true,
+    "outlineCount": 1,
+    "layout": {
+      "success": true,
+      "placed": 9,
+      "failed": [],
+      "durationMs": 4399
+    },
+    "routing": {
+      "failedNets": []
+    },
+    "connectionErrorsAfterFirstRoute": 36,
+    "retried": true,
+    "saved": true
+  },
+  "error": null,
+  "text": "\n{\"ok\":true,\"value\":{\"ok\":true,\"outlineCount\":1,\"layout\":{\"success\":true,\"placed\":9,\"failed\":[],\"durationMs\":4399},\"routing\":{\"failedNets\":[]},\"connectionErrorsAfterFirstRoute\":36,\"retried\":true,\"saved\":true},\"logs\":[],\"durationMs\":202814}\n"
+}

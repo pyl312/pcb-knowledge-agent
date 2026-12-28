@@ -1,0 +1,26 @@
+{
+  "note": "首次 build 的 layout_route 600s 超时；同会话用 [1,2,15,16] 长超时重跑仍返回缺 success 字段、DRC 36 连接错误（几何未提交）。改用仅 Top/Bottom 启用层 [1,2] 后成功。",
+  "layers": [1, 2],
+  "autoRouting": {
+    "success": true,
+    "totalNetsCount": 7,
+    "successNetsCount": 7,
+    "failedNets": [],
+    "durationMs": 504440
+  },
+  "drcAfterRoute": [],
+  "saved": true,
+  "primitiveCounts": {
+    "component": 9,
+    "line": 102,
+    "via": 6,
+    "pour": 0,
+    "fill": 0,
+    "boardOutlinePolyline": 1
+  },
+  "finalDrc": {
+    "passed": true,
+    "categoryCount": 0,
+    "violationCount": 0
+  }
+}

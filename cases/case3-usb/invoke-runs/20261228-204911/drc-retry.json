@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "returncode": 0,
+  "value": {
+    "ok": true,
+    "passed": true,
+    "categoryCount": 0,
+    "violationCount": 0,
+    "categories": [],
+    "raw": []
+  },
+  "error": null
+}
