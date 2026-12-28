@@ -20,10 +20,29 @@
 | 模型与版本 | 同一模型、同一版本 | 同一模型、同一版本 |
 | 需求提示词 | 上文原文 | 上文原文 |
 | 生成参数 | 固定温度，固定 token 上限 | 同 A 组 |
-| 知识库注入 | 不注入 | 注入 `knowledge/mcu` 相关条目（M3 完成后确定清单） |
+| 知识库注入 | 不注入 | 注入下列与 M1–M15 来源映射对应的条目（2026-12-28 定稿） |
 | 运行次数 | 3 次取中位 | 3 次取中位 |
 
-> 说明：`knowledge/mcu` 条目在 M3 阶段补齐。在此之前本案例只做流程验证，A/B 数据在清单定稿后重新采集，避免用不完整知识库得出对比结论。
+B 组注入条目（与 `expected.md` 来源列一一对应，按声明 id 全量注入，不再依赖 top-k 检索）：
+
+- `mcu-crystal-001`
+- `mcu-crystal-layout-002`
+- `mcu-crystal-load-001`
+- `mcu-reset-001`
+- `mcu-boot-001`
+- `mcu-decoupling-001`
+- `mcu-power-decoupling-001`
+- `mcu-analog-power-001`
+- `mcu-swd-001`
+- `mcu-unused-pin-001`
+- `mcu-ground-via-001`
+- `usb-cc-resistor-001`
+- `power-input-protection-001`
+- `mcu-power-trace-001`
+- `power-trace-width-001`
+- `power-ground-plane-001`
+
+> 首轮（2026-12-28 19:38）使用场景检索 top-8，漏注入 VDDA/未用引脚/VBUS 保护/线宽/地平面条目，仅作流程验证；清单定稿后按上表声明 id 重采，最终统计以 3 次取中位为准。M15 无知识条目，靠真机库核验保证。
 
 ## 四、执行顺序
 
