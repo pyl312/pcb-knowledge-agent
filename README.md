@@ -6,7 +6,7 @@
 > 赛道：AI Agent 赛道 / 独立 Agent
 > 上方话题为赛事统一参赛话题，按提交要求完整保留，请勿删改。
 
-> 当前状态：**M2 收尾、案例 2 已跑通**。知识库 34 条（power 14 / mcu 12 / usb 8，含 4 条由 `agent extract` 从公开资料提炼并带 citation 的条目）；案例 1、案例 2 均已通过 `lceda-pro invoke` 真实建板并 DRC 0 违规（案例 2：22 器件、71 引脚网表 0 不符、12/12 网络布通）；两案例文本级 A/B 已完成首轮（案例 1 下降 100%，案例 2 首轮下降 25%，检索覆盖缺口已定位）。案例 3、物理叠层参数、Gerber/BOM 导出、人工复核与演示视频尚未完成，详见 [docs/limitations.md](docs/limitations.md) 与 [docs/acceptance.md](docs/acceptance.md)。
+> 当前状态：**M2 收尾、案例 2 已跑通并完成 A/B 评估**。知识库 34 条（power 14 / mcu 12 / usb 8，含 4 条由 `agent extract` 从公开资料提炼并带 citation 的条目）；案例 1、案例 2 均已通过 `lceda-pro invoke` 真实建板并 DRC 0 违规（案例 2：22 器件、71 引脚网表 0 不符、12/12 网络布通）；文本级 A/B：案例 1 下降 100%，案例 2 共 4 轮（首轮 top-8 为 25% 仅验证流程；第 2–4 轮按声明 16 条规则注入，同口径 3 次中位 A 9 项/B 2 项不符合，下降 77.8%，达 50% 线；B 组 M4 晶振 CL 定值、M15 立创编号仍失败）。案例 3、物理叠层参数、Gerber/BOM 导出、人工复核与演示视频尚未完成，详见 [docs/limitations.md](docs/limitations.md) 与 [docs/acceptance.md](docs/acceptance.md)。
 
 ## 一、项目简介
 
